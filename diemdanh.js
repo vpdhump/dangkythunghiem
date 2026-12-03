@@ -198,12 +198,14 @@ function submitCtvLogin() {
       btn.innerText = "MỞ GIAO DIỆN ĐIỂM DANH →";
       if (!res.success) return alert(res.message || "Mã chương trình không chính xác!");
 
+      // Trong submitCtvLogin() -> thay đoạn gán ctvSession & renderCtvStudentList() bằng:
       ctvSession = {
         code: code,
         name: name,
         salt: res.secretSalt,
         requireCheckout: res.requireCheckout,
-        attendees: res.attendees || []
+        stats: res.stats || { total: 0, checkedIn: 0, completed: 0 },
+        lookupResults: []
       };
 
       closeCtvLoginModal();
@@ -215,6 +217,7 @@ function submitCtvLogin() {
 
       document.getElementById('lblActiveCtvName').innerText = name;
       document.getElementById('ctvEventTitle').innerText = res.title || currentEvent;
+      updateCtvStatsUI();
 
       const sessionSel = document.getElementById('ctvQrSessionSelect');
       const sessionGrp = document.getElementById('ctvQrSessionGroup');
@@ -225,7 +228,6 @@ function submitCtvLogin() {
         sessionGrp.style.display = 'none';
       }
 
-      renderCtvStudentList();
       startDynamicQrLoop();
     })
     .catch(() => {
@@ -302,16 +304,73 @@ function startDynamicQrLoop() {
   }, 500);
 }
 
-function renderCtvStudentList() {
-  const keyword = document.getElementById('ctvSearchInput').value.trim().toLowerCase();
-  const list = ctvSession.attendees || [];
+function updateCtvStatsUI() {
+  const st = ctvSession.stats || { total: 0, checkedIn: 0, completed: 0 };
+  const elIn = document.getElementById('ctvStatCheckedIn');
+  const elDone = document.getElementById('ctvStatDone');
+  const elTotal = document.getElementById('ctvStatTotal');
+  if (elIn) elIn.innerText = st.checkedIn;
+  if (elDone) elDone.innerText = st.completed;
+  if (elTotal) elTotal.innerText = st.total;
+}
 
-  document.getElementById('ctvStatDone').innerText = list.filter(x => x.diemdanh || (x.checkinTime && x.checkoutTime)).length;
-  document.getElementById('ctvStatTotal').innerText = list.length;
+function runCtvLookup() {
+  const q = document.getElementById('ctvLookupInput').value.trim();
+  if (q.length < 2) return alert("Vui lòng nhập ít nhất 2 ký tự (MSSV hoặc Họ tên)!");
 
-  const filtered = list.filter(x => x.mssv.toLowerCase().includes(keyword) || x.hoten.toLowerCase().includes(keyword));
+  const btn = document.getElementById('btnCtvLookup');
+  const box = document.getElementById('ctvLookupResultsBox');
+  btn.disabled = true;
+  btn.innerText = "Đang dò...";
+  box.innerHTML = `<div style="text-align: center; color: #0284c7; padding: 20px; font-size: 12.5px; font-weight: 700;">⏳ Đang dò dữ liệu trên hệ thống...</div>`;
 
-  document.getElementById('ctvStudentListContainer').innerHTML = filtered.slice(0, 60).map(sv => {
+  fetch(`${GAS_API_URL}?action=ctvLookup&event=${encodeURIComponent(currentEvent)}&code=${encodeURIComponent(ctvSession.code)}&query=${encodeURIComponent(q)}`, { redirect: "follow" })
+    .then(r => r.json())
+    .then(res => {
+      btn.disabled = false;
+      btn.innerText = "Dò tìm";
+      if (!res.success) {
+        box.innerHTML = `<div style="text-align: center; color: #dc2626; padding: 18px; font-size: 12.5px;">${res.message || "Lỗi tra cứu!"}</div>`;
+        return;
+      }
+      ctvSession.lookupResults = res.results || [];
+      renderCtvLookupResults();
+    })
+    .catch(() => {
+      btn.disabled = false;
+      btn.innerText = "Dò tìm";
+      box.innerHTML = `<div style="text-align: center; color: #dc2626; padding: 18px; font-size: 12.5px;">Lỗi kết nối mạng, vui lòng thử lại!</div>`;
+    });
+}
+
+function renderCtvLookupResults() {
+  const box = document.getElementById('ctvLookupResultsBox');
+  const list = ctvSession.lookupResults || [];
+
+  if (list.length === 0) {
+    box.innerHTML = `<div style="text-align: center; color: #dc2626; padding: 18px; font-size: 12.5px; font-weight: 600;">❌ Không tìm thấy sinh viên nào khớp với từ khóa trong danh sách chương trình lẫn dữ liệu toàn trường!</div>`;
+    return;
+  }
+
+  box.innerHTML = list.map(sv => {
+    // Trường hợp A: Chưa đăng ký chương trình, nhưng tìm thấy trong danh sách SV toàn trường
+    if (!sv.isRegistered) {
+      return `
+        <div class="ctv-sv-row" style="background: #fffbeb; border-color: #fde68a;">
+          <div style="min-width: 0; flex: 1;">
+            <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+              <span style="font-size: 13.5px; font-weight: 800; color: #0f172a;">${sv.hoten}</span>
+              <span style="font-size: 10px; font-weight: 800; background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; padding: 2px 7px; border-radius: 8px;">Chưa đăng ký</span>
+            </div>
+            <div style="font-size: 11.5px; color: #475569; font-weight: 600; margin-top: 2px;"><strong>${sv.mssv}</strong> • ${sv.lop}</div>
+            <div style="font-size: 11px; color: #64748b;">${sv.truongkhoa}</div>
+          </div>
+          <button type="button" onclick="submitCtvWalkIn('${sv.mssv}')" style="padding: 8px 12px; font-size: 11.5px; font-weight: 800; border-radius: 10px; background: #d97706; color: #ffffff; border: none; cursor: pointer; white-space: nowrap;">+ Thêm &amp; Check-in</button>
+        </div>
+      `;
+    }
+
+    // Trường hợp B: Đã đăng ký chương trình
     const isFullyDone = Boolean(sv.checkinTime && sv.checkoutTime);
     const hasCheckinOnly = Boolean(sv.checkinTime && !sv.checkoutTime);
 
@@ -319,16 +378,13 @@ function renderCtvStudentList() {
     let actionHtml = "";
 
     if (isFullyDone) {
-      // Hoàn tất đủ 2 lượt -> Huy hiệu xanh lá, khóa thao tác
       rowStyle = "background: #f0fdf4; border-color: #bbf7d0;";
       actionHtml = `<span class="status-badge badge-attended" style="white-space: nowrap;">✓ Đủ 2 lượt (${sv.note || 'OK'})</span>`;
     } else if (hasCheckinOnly) {
-      // Lượt 2: Đã Check-in -> Nút Check-out tông xanh lá dịu
       rowStyle = "background: #f8fafc; border-color: #bae6fd;";
-      actionHtml = `<button type="button" onclick="ctvMarkPresent('${sv.mssv}')" style="padding: 7px 13px; font-size: 11.5px; font-weight: 800; border-radius: 10px; background: #dcfce7; color: #15803d; border: 1.5px solid #86efac; cursor: pointer; white-space: nowrap;">Check-out</button>`;
+      actionHtml = `<button type="button" onclick="ctvMarkPresent('${sv.mssv}')" style="padding: 8px 13px; font-size: 11.5px; font-weight: 800; border-radius: 10px; background: #dcfce7; color: #15803d; border: 1.5px solid #86efac; cursor: pointer; white-space: nowrap;">Check-out</button>`;
     } else {
-      // Lượt 1: Chưa điểm danh -> Nút Điểm danh tông xanh dương dịu, nhìn rõ là nút bấm được
-      actionHtml = `<button type="button" onclick="ctvMarkPresent('${sv.mssv}')" style="padding: 7px 13px; font-size: 11.5px; font-weight: 800; border-radius: 10px; background: #e0f2fe; color: #0369a1; border: 1.5px solid #7dd3fc; cursor: pointer; white-space: nowrap;">Điểm danh</button>`;
+      actionHtml = `<button type="button" onclick="ctvMarkPresent('${sv.mssv}')" style="padding: 8px 13px; font-size: 11.5px; font-weight: 800; border-radius: 10px; background: #e0f2fe; color: #0369a1; border: 1.5px solid #7dd3fc; cursor: pointer; white-space: nowrap;">Check-in</button>`;
     }
 
     return `
@@ -342,11 +398,11 @@ function renderCtvStudentList() {
         ${actionHtml}
       </div>
     `;
-  }).join('') || `<div style="text-align: center; color: #64748b; padding: 18px; font-size: 12.5px;">Không tìm thấy sinh viên phù hợp</div>`;
+  }).join('');
 }
 
 function ctvMarkPresent(mssv) {
-  showAlert(`⏳ Đang điểm danh cho ${mssv}...`, 'warning');
+  showAlert(`⏳ Đang ghi nhận cho ${mssv}...`, 'warning');
   fetch(GAS_API_URL, {
     method: "POST",
     redirect: "follow",
@@ -357,32 +413,29 @@ function ctvMarkPresent(mssv) {
   .then(res => {
     if (res.success) {
       showAlert(res.message, 'success');
-      const found = ctvSession.attendees.find(x => x.mssv === mssv);
+      const found = ctvSession.lookupResults.find(x => x.mssv === mssv);
       if (found) {
+        const hadCheckinBefore = Boolean(found.checkinTime);
         found.note = res.note;
         found.checkinTime = res.checkinTime || found.checkinTime;
         found.checkoutTime = res.checkoutTime || found.checkoutTime;
-        found.diemdanh = Boolean(found.checkinTime && found.checkoutTime);
+        if (!hadCheckinBefore) ctvSession.stats.checkedIn++;
+        if (found.checkinTime && found.checkoutTime) ctvSession.stats.completed++;
       }
-      renderCtvStudentList();
+      updateCtvStatsUI();
+      renderCtvLookupResults();
     } else {
-      showAlert(res.message || "Không thể điểm danh!", 'danger');
+      showAlert(res.message || "Không thể ghi nhận!", 'danger');
     }
   })
   .catch(() => showAlert("Lỗi kết nối mạng, vui lòng bấm lại!", 'danger'));
 }
 
-function submitCtvWalkIn() {
-  const inputEl = document.getElementById('walkInMssvInput');
-  const mssv = inputEl.value.replace(/['"\s]/g, '').toUpperCase();
-  if (!mssv) return alert("Vui lòng nhập MSSV sinh viên tự do!");
-
+function submitCtvWalkIn(mssv) {
   const sessionGrp = document.getElementById('ctvQrSessionGroup');
   const sessionName = sessionGrp.style.display !== 'none' ? document.getElementById('ctvQrSessionSelect').value : "";
 
-  const btn = document.getElementById('btnAddWalkIn');
-  btn.disabled = true; btn.innerText = "...";
-
+  showAlert(`⏳ Đang thêm & Check-in cho ${mssv}...`, 'warning');
   fetch(GAS_API_URL, {
     method: "POST",
     redirect: "follow",
@@ -391,17 +444,19 @@ function submitCtvWalkIn() {
   })
   .then(r => r.json())
   .then(res => {
-    btn.disabled = false; btn.innerText = "Duyệt";
     if (res.success) {
-      inputEl.value = "";
       showAlert(res.message, 'success');
-      ctvSession.attendees.unshift(res.student);
-      renderCtvStudentList();
+      const idx = ctvSession.lookupResults.findIndex(x => x.mssv === mssv);
+      if (idx !== -1) ctvSession.lookupResults[idx] = res.student;
+      ctvSession.stats.total++;
+      ctvSession.stats.checkedIn++;
+      updateCtvStatsUI();
+      renderCtvLookupResults();
     } else {
-      showAlert(res.message || "Không thể duyệt sinh viên này!", 'danger');
+      showAlert(res.message || "Không thể thêm sinh viên này!", 'danger');
     }
   })
-  .catch(() => { btn.disabled = false; btn.innerText = "Duyệt"; showAlert("Lỗi mạng, vui lòng thử lại!", 'danger'); });
+  .catch(() => showAlert("Lỗi mạng, vui lòng thử lại!", 'danger'));
 }
 
 window.addEventListener('click', (e) => {

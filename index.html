@@ -305,20 +305,27 @@
 
       <div id="ctvTabListPanel" style="display: none;">
         <div class="ctv-stats-row">
-          <div class="ctv-stat-box"><div style="font-size: 18px; font-weight: 800; color: #16a34a;" id="ctvStatDone">0</div><div style="font-size: 10.5px; font-weight: 700; color: #64748b;">ĐÃ ĐIỂM DANH</div></div>
-          <div class="ctv-stat-box"><div style="font-size: 18px; font-weight: 800; color: #0284c7;" id="ctvStatTotal">0</div><div style="font-size: 10.5px; font-weight: 700; color: #64748b;">TỔNG DANH SÁCH</div></div>
+          <div class="ctv-stat-box"><div style="font-size: 18px; font-weight: 800; color: #0284c7;" id="ctvStatCheckedIn">0</div><div style="font-size: 10px; font-weight: 700; color: #64748b;">ĐÃ CHECK-IN</div></div>
+          <div class="ctv-stat-box"><div style="font-size: 18px; font-weight: 800; color: #16a34a;" id="ctvStatDone">0</div><div style="font-size: 10px; font-weight: 700; color: #64748b;">ĐỦ 2 LƯỢT</div></div>
+          <div class="ctv-stat-box"><div style="font-size: 18px; font-weight: 800; color: #0f172a;" id="ctvStatTotal">0</div><div style="font-size: 10px; font-weight: 700; color: #64748b;">ĐÃ ĐĂNG KÝ</div></div>
         </div>
-        <div style="background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 12px; padding: 10px; margin-bottom: 12px; text-align: left;">
-          <div style="font-size: 11px; font-weight: 800; color: #0369a1; margin-bottom: 6px;">➕ DUYỆT &amp; ĐIỂM DANH SINH VIÊN TỰ DO</div>
+
+        <div style="background: #f0f9ff; border: 1.5px solid #bae6fd; border-radius: 14px; padding: 12px; margin-bottom: 12px; text-align: left;">
+          <div style="font-size: 11px; font-weight: 800; color: #0369a1; margin-bottom: 6px;">🔍 DÒ TÌM SINH VIÊN (HỖ TRỢ CHECK-IN / CHECK-OUT &amp; TỰ DO)</div>
           <div style="display: flex; gap: 6px;">
-            <input type="text" id="walkInMssvInput" class="form-control-custom" placeholder="Nhập MSSV sinh viên tự do..." style="padding: 9px 12px; font-size: 13px;"/>
-            <button type="button" class="btn-submit-main" id="btnAddWalkIn" onclick="submitCtvWalkIn()" style="padding: 9px 14px; font-size: 12.5px;">Duyệt</button>
+            <input type="text" id="ctvLookupInput" class="form-control-custom" placeholder="Nhập MSSV hoặc Họ tên sinh viên..." onkeydown="if(event.key==='Enter') runCtvLookup()" style="padding: 10px 12px; font-size: 13px; background: #ffffff;"/>
+            <button type="button" class="btn-submit-main" id="btnCtvLookup" onclick="runCtvLookup()" style="padding: 10px 16px; font-size: 12.5px;">Dò tìm</button>
+          </div>
+          <div style="font-size: 11px; color: #475569; margin-top: 6px; line-height: 1.4;">
+            • Tự động dò trong danh sách chương trình; nếu chưa đăng ký sẽ tự tra cứu dữ liệu toàn trường để CTV bấm Check-in giúp.
           </div>
         </div>
-        <div class="form-group" style="margin-bottom: 10px;">
-          <input type="text" id="ctvSearchInput" class="form-control-custom" placeholder="🔍 Tìm nhanh theo MSSV hoặc Họ tên..." oninput="renderCtvStudentList()" style="padding: 10px 14px; font-size: 13px;"/>
+
+        <div class="ctv-list-box" id="ctvLookupResultsBox">
+          <div style="text-align: center; color: #64748b; padding: 22px 12px; font-size: 12.5px;">
+            Nhập <strong>MSSV</strong> hoặc <strong>Họ tên</strong> vào ô phía trên và bấm <strong>Dò tìm</strong>
+          </div>
         </div>
-        <div class="ctv-list-box" id="ctvStudentListContainer"></div>
       </div>
     </div>
   </main>
