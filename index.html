@@ -268,7 +268,7 @@
           <div id="psychWarningBox" style="display: none; margin-top: 10px; background: #fef2f2; border: 1.5px solid #fecaca; border-radius: 11px; padding: 10px 12px; align-items: flex-start; gap: 8px; font-size: 11.5px; line-height: 1.45; color: #991b1b; font-weight: 600;">
             <span style="font-size: 15px; line-height: 1.2;">🔒</span>
             <div>
-              <strong>LƯU Ý BẢO MẬT PHIÊN ĐIỂM DANH:</strong> Hệ thống đã ghi nhận vị trí và khóa phiên điểm danh trên thiết bị này cho MSSV của bạn. Nếu thoát ra hoặc nhập sang một MSSV khác trên cùng thiết bị, <strong>dữ liệu Check-in ban đầu sẽ tự động bị hủy và không được công nhận</strong>. Trường hợp thiết bị gặp sự cố cần hỗ trợ, vui lòng liên hệ trực tiếp bộ phận điểm danh hoặc Ban Tổ chức tại hội trường!
+              <strong>LƯU Ý BẢO MẬT PHIÊN ĐIỂM DANH:</strong> Hệ thống đã ghi nhận vị trí và khóa phiên điểm danh trên thiết bị này cho MSSV của bạn. Nếu thoát ra hoặc nhập sang một MSSV khác trên cùng thiết bị, <strong>dữ liệu Check-in ban đầu sẽ tự động bị hủy và không được công nhận</strong>. Trường hợp thiết bị gặp sự cố cần hỗ trợ, vui lòng liên hệ trực tiếp <strong>bộ phận điểm danh hoặc Ban Tổ chức</strong> tại hội trường!
             </div>
           </div>
         </div>
@@ -280,14 +280,14 @@
     <!-- CARD CTV ĐIỂM DANH -->
     <div class="portal-card" id="ctvWorkspaceCard" style="display: none;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px;">
-        <span class="header-sub-tag" style="margin: 0; background: #0f172a; color: #fff; border: none;">🛡️ CTV TRỰC: <span id="lblActiveCtvName">--</span></span>
-        <button type="button" onclick="exitCtvMode()" style="background: #fee2e2; color: #b91c1c; border: none; font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 10px; cursor: pointer;">Thoát CTV ✕</button>
+        <span class="header-sub-tag" style="margin: 0; background: #0f172a; color: #fff; border: none;">🛡️ <span id="lblActiveCtvName">--</span></span>
+        <button type="button" onclick="exitCtvMode()" style="background: #fee2e2; color: #b91c1c; border: none; font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 10px; cursor: pointer;"> ĐĂNG XUẤT ✕</button>
       </div>
       <h2 class="program-heading" id="ctvEventTitle" style="font-size: 16px; margin-bottom: 14px;">--</h2>
 
       <div class="ctv-tabs">
         <button type="button" class="ctv-tab-btn active" id="tabBtnQr" onclick="switchCtvTab('QR')">📲 Mã QR Động (8s)</button>
-        <button type="button" class="ctv-tab-btn" id="tabBtnList" onclick="switchCtvTab('LIST')">📋 Danh sách &amp; Tự do</button>
+        <button type="button" class="ctv-tab-btn" id="tabBtnList" onclick="switchCtvTab('LIST')">📋 Hỗ trợ sinh viên </button>
       </div>
 
       <div id="ctvTabQrPanel">
@@ -305,18 +305,15 @@
       <div id="ctvTabListPanel" style="display: none;">
         <div class="ctv-stats-row">
           <div class="ctv-stat-box"><div style="font-size: 18px; font-weight: 800; color: #0284c7;" id="ctvStatCheckedIn">0</div><div style="font-size: 10px; font-weight: 700; color: #64748b;">ĐÃ CHECK-IN</div></div>
-          <div class="ctv-stat-box"><div style="font-size: 18px; font-weight: 800; color: #16a34a;" id="ctvStatDone">0</div><div style="font-size: 10px; font-weight: 700; color: #64748b;">ĐỦ 2 LƯỢT</div></div>
+          <div class="ctv-stat-box"><div style="font-size: 18px; font-weight: 800; color: #16a34a;" id="ctvStatDone">0</div><div style="font-size: 10px; font-weight: 700; color: #64748b;">ĐÃ CHECK-OUT</div></div>
           <div class="ctv-stat-box"><div style="font-size: 18px; font-weight: 800; color: #0f172a;" id="ctvStatTotal">0</div><div style="font-size: 10px; font-weight: 700; color: #64748b;">ĐÃ ĐĂNG KÝ</div></div>
         </div>
 
         <div style="background: #f0f9ff; border: 1.5px solid #bae6fd; border-radius: 14px; padding: 12px; margin-bottom: 12px; text-align: left;">
-          <div style="font-size: 11px; font-weight: 800; color: #0369a1; margin-bottom: 6px;">🔍 TRA CỨU SINH VIÊN (HỖ TRỢ CHECK-IN / CHECK-OUT &amp; TỰ DO)</div>
+          <div style="font-size: 11px; font-weight: 800; color: #0369a1; margin-bottom: 6px;">🔍 TRA CỨU SINH VIÊN (HỖ TRỢ ĐĂNG KÝ MỚI &amp; ĐIỂM DANH)</div>
           <div style="display: flex; gap: 6px;">
             <input type="text" id="ctvLookupInput" class="form-control-custom" placeholder="Nhập MSSV hoặc Họ tên sinh viên..." onkeydown="if(event.key==='Enter') runCtvLookup()" style="padding: 10px 12px; font-size: 13px; background: #ffffff;"/>
             <button type="button" class="btn-submit-main" id="btnCtvLookup" onclick="runCtvLookup()" style="padding: 10px 16px; font-size: 12.5px;">Tra cứu</button>
-          </div>
-          <div style="font-size: 11px; color: #475569; margin-top: 6px; line-height: 1.4;">
-            • Tự động dò trong danh sách chương trình; nếu chưa đăng ký sẽ tự tra cứu dữ liệu toàn trường để CTV bấm Check-in giúp.
           </div>
         </div>
 
@@ -335,7 +332,7 @@
       <div class="modal-header"><h3 class="modal-title">🔐 Đăng nhập dành cho Cộng tác viên </h3><button class="btn-close-modal" onclick="closeCtvLoginModal()">✕</button></div>
       <div class="form-group"><label class="input-label">MÃ CHƯƠNG TRÌNH *</label><input type="text" id="inputCtvEventCode" class="form-control-custom" placeholder="Nhập mã chương trình..." style="text-transform: uppercase;"/></div>
       <div class="form-group"><label class="input-label">TÊN CỘNG TÁC VIÊN ĐIỂM DANH *</label><input type="text" id="inputCtvName" class="form-control-custom" placeholder="Ví dụ: Loan, Minh Anh..." onkeydown="if(event.key==='Enter') submitCtvLogin()"/></div>
-      <button class="btn-submit-main btn-full" id="btnCtvLoginSubmit" onclick="submitCtvLogin()">MỞ GIAO DIỆN ĐIỂM DANH →</button>
+      <button class="btn-submit-main btn-full" id="btnCtvLoginSubmit" onclick="submitCtvLogin()">ĐĂNG NHẬP →</button>
     </div>
   </div>
 
