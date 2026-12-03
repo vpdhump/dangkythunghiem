@@ -171,7 +171,6 @@
       <div class="header-minimal">
         <span class="header-sub-tag">ĐĂNG KÝ &amp; ĐIỂM DANH HOẠT ĐỘNG</span>
         <h1 class="program-heading" id="displayProgramTitle">ĐANG TẢI...</h1>
-        <div id="displayLocationBadge" class="location-badge-pill" style="display: none;">📍 <span id="displayLocationText"></span></div>
       </div>
 
       <div class="alert-banner danger" id="noEventNoticeBox" style="display: none;">
@@ -425,11 +424,6 @@
             document.title = res.title || currentEvent;
             document.getElementById('fbEventTitle').value = res.title || currentEvent;
             window.eventRequireCheckout = Boolean(res.requireCheckout);
-
-            if (res.locationName) {
-              document.getElementById('displayLocationText').innerText = res.locationName;
-              document.getElementById('displayLocationBadge').style.display = 'inline-flex';
-            }
 
             eventSessionOptions = res.sessionOptions || [];
             if (eventSessionOptions.length > 0) {
