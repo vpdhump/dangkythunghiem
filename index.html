@@ -4,1800 +4,458 @@
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
   <title>ĐĂNG KÝ HOẠT ĐỘNG ĐẠI HỌC Y DƯỢC TP.HCM</title>
-  
-  <!-- Phông chữ Plus Jakarta Sans -->
   <link href="https://fonts.googleapis.com" rel="preconnect"/>
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-
-  <!-- Thư viện tạo mã QR động & Camera quét mã QR -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-
   <style>
-    * {
-      box-sizing: border-box;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      min-height: 100vh;
-      width: 100%;
-      background-color: #f8fafc;
-      background-image: 
-        radial-gradient(at 0% 0%, rgba(224, 242, 254, 0.7) 0px, transparent 50%),
-        radial-gradient(at 100% 100%, rgba(238, 242, 255, 0.6) 0px, transparent 50%),
-        linear-gradient(to right, rgba(226, 232, 240, 0.45) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(226, 232, 240, 0.45) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-      color: #0f172a;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 20px;
-    }
-
-    /* 1. TOP HEADER STRIP */
-    .top-header-strip {
-      width: 100%;
-      max-width: 1240px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 4px 6px 14px 6px;
-      gap: 10px;
-    }
-
-    .brand-id-cluster {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-logo-unified {
-      height: 42px;
-      max-width: 160px;
-      width: auto;
-      object-fit: contain;
-      filter: drop-shadow(0 2px 6px rgba(2, 132, 199, 0.18));
-      transition: transform 0.2s ease;
-    }
-
-    .brand-logo-unified:hover {
-      transform: scale(1.04);
-    }
-
-    .vertical-brand-divider {
-      width: 1.5px;
-      height: 26px;
-      background: #cbd5e1;
-      margin: 0 2px;
-    }
-
-    .brand-text-identity {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: #1e3a8a;
-      letter-spacing: 0.35px;
-      text-transform: uppercase;
-      line-height: 1.35;
-    }
-
-    .header-right-actions {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .live-pulse-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(236, 253, 245, 0.9);
-      backdrop-filter: blur(8px);
-      color: #059669;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 20px;
-      border: 1px solid #a7f3d0;
-    }
-
-    .btn-ctv-header {
-      background: #0f172a;
-      color: #ffffff;
-      border: none;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 7px 14px;
-      border-radius: 20px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
-      transition: all 0.2s ease;
-      white-space: nowrap;
-    }
-
-    .btn-ctv-header:hover {
-      background: #1e293b;
-      transform: translateY(-1px);
-    }
-
-    .pulse-dot-small {
-      width: 7px;
-      height: 7px;
-      background: #10b981;
-      border-radius: 50%;
-      animation: pulseDotAnim 1.8s infinite;
-    }
-
-    @keyframes pulseDotAnim {
-      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-      70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
-      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-    }
-
-    /* 2. CARD TRUNG TÂM */
-    .main-center-wrapper {
-      width: 100%;
-      max-width: 520px;
-      margin: auto;
-      padding: 12px 0 20px 0;
-    }
-
-    .portal-card {
-      width: 100%;
-      background: #ffffff;
-      border-radius: 26px;
-      box-shadow: 0 20px 48px -12px rgba(29, 104, 245, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.9) inset;
-      border: 1px solid rgba(226, 232, 240, 0.85);
-      padding: 30px 26px;
-      position: relative;
-      transition: all 0.3s ease;
-      text-align: center;
-    }
-
-    /* KHUNG MASCOT ROBOT & BONG BÓNG LỜI CHÀO */
-    .robot-mascot-container {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      margin-top: 4px;
-      margin-bottom: 16px;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .robot-speech-bubble {
-      position: relative;
-      margin-bottom: 12px;
-      background: #ffffff;
-      color: #0284c7;
-      font-size: 13px;
-      font-weight: 800;
-      padding: 8px 22px;
-      border-radius: 999px;
-      box-shadow: 0 8px 24px -4px rgba(56, 189, 248, 0.25);
-      border: 1.5px solid #bae6fd;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      animation: bubbleFloat 3.2s ease-in-out infinite;
-      z-index: 2;
-      white-space: nowrap;
-    }
-
-    .robot-speech-bubble::after {
-      content: '';
-      position: absolute;
-      bottom: -7px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 0;
-      height: 0;
-      border-left: 7px solid transparent;
-      border-right: 7px solid transparent;
-      border-top: 7px solid #ffffff;
-      filter: drop-shadow(0 2px 1px rgba(2, 132, 199, 0.15));
-    }
-
-    @keyframes bubbleFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
-    }
-
-    .robot-svg-wrap {
-      width: 110px;
-      height: 110px;
-      animation: botFloat 3.4s ease-in-out infinite;
-      transform-origin: center bottom;
-      transition: transform 0.25s ease;
-      filter: drop-shadow(0 10px 20px rgba(56, 189, 248, 0.2));
-    }
-
-    .robot-svg-wrap:hover {
-      transform: scale(1.08) translateY(-4px);
-    }
-
-    .robot-shadow {
-      width: 60px;
-      height: 10px;
-      background: radial-gradient(ellipse at center, rgba(37, 99, 235, 0.25) 0%, transparent 72%);
-      border-radius: 50%;
-      margin-top: -4px;
-      animation: botShadow 3.4s ease-in-out infinite;
-    }
-
-    @keyframes botFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
-    }
-
-    @keyframes botShadow {
-      0%, 100% { transform: scale(1); opacity: 0.85; }
-      50% { transform: scale(0.72); opacity: 0.35; }
-    }
-
-    .robot-eyes-anim {
-      transform-origin: 50px 42px;
-      animation: botBlink 4s infinite ease-in-out;
-    }
-
-    @keyframes botBlink {
-      0%, 94%, 98%, 100% { transform: scaleY(1); }
-      96% { transform: scaleY(0.1); }
-    }
-
-    .robot-hand-anim {
-      transform-origin: 78px 66px;
-      animation: handWave 1.8s ease-in-out infinite alternate;
-    }
-
-    @keyframes handWave {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(-18deg); }
-    }
-
-    /* TIÊU ĐỀ & NGẮT DÒNG */
-    .header-minimal {
-      margin-top: 6px;
-      margin-bottom: 22px;
-    }
-
-    .header-sub-tag {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #0284c7;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-      display: inline-block;
-      background: #f0f9ff;
-      padding: 4px 12px;
-      border-radius: 12px;
-      border: 1px solid #e0f2fe;
-    }
-
-    .program-heading {
-      font-size: 19px;
-      font-weight: 800;
-      color: #0f172a;
-      line-height: 1.45;
-      text-align: center;
-      text-transform: uppercase;
-      letter-spacing: -0.2px;
-      white-space: pre-line;
-      text-wrap: balance;
-      word-break: keep-all;
-      overflow-wrap: break-word;
-      max-width: 95%;
-      margin: 0 auto;
-    }
-
-    /* ALERT BANNERS */
-    .alert-banner {
-      border-radius: 14px;
-      padding: 12px 16px;
-      font-size: 12.5px;
-      font-weight: 600;
-      line-height: 1.45;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 16px;
-      text-align: left;
-      animation: fadeIn 0.25s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .alert-banner.warning {
-      background: #fefce8;
-      color: #854d0e;
-      border: 1px solid #fef08a;
-    }
-
-    .alert-banner.danger {
-      background: #fef2f2;
-      color: #991b1b;
-      border: 1px solid #fecaca;
-    }
-
-    .alert-banner.success {
-      background: #ecfdf5;
-      color: #065f46;
-      border: 1px solid #a7f3d0;
-    }
-
-    /* HỘP NHẮC NHỞ ĐIỀN ĐÚNG EMAIL & SĐT */
-    .verify-reminder-box {
-      background: #fffbeb;
-      border: 1.5px solid #fde68a;
-      border-radius: 13px;
-      padding: 11px 13px;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      font-size: 12px;
-      line-height: 1.5;
-      color: #92400e;
-      font-weight: 600;
-    }
-
-    .verify-reminder-box strong {
-      color: #b45309;
-      font-weight: 800;
-    }
-
-    /* INPUT & FORM */
-    .form-group {
-      margin-bottom: 16px;
-      text-align: left;
-    }
-
-    .input-label {
-      display: block;
-      font-size: 11px;
-      font-weight: 800;
-      color: #475569;
-      margin-bottom: 6px;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-    }
-
-    .input-row {
-      display: flex;
-      gap: 10px;
-      position: relative;
-    }
-
-    .form-control-custom {
-      width: 100%;
-      font-size: 14px;
-      padding: 12px 16px;
-      border-radius: 13px;
-      border: 1.5px solid #e2e8f0;
-      background-color: #f8fafc;
-      font-weight: 600;
-      color: #0f172a;
-      outline: none;
-      transition: all 0.2s ease;
-    }
-
-    .form-control-custom:focus {
-      background-color: #ffffff;
-      border-color: #1d68f5;
-      box-shadow: 0 0 0 4px rgba(29, 104, 245, 0.12);
-    }
-
-    .form-control-custom:disabled {
-      background-color: #f1f5f9;
-      color: #94a3b8;
-      cursor: not-allowed;
-    }
-
-    /* KHUNG CHỌN NGÀY / ĐỊA ĐIỂM ĐA LỰA CHỌN */
-    .session-options-box {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 4px;
-    }
-
-    .session-checkbox-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: #f8fafc;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 10px 14px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      font-size: 13px;
-      font-weight: 600;
-      color: #0f172a;
-      line-height: 1.4;
-    }
-
-    .session-checkbox-item:hover {
-      background: #f0f9ff;
-      border-color: #7dd3fc;
-    }
-
-    .session-checkbox-item input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
-      accent-color: #1d68f5;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    /* KHUNG NHẬP EMAIL VỚI ĐUÔI CỐ ĐỊNH */
-    .email-input-group {
-      display: flex;
-      align-items: stretch;
-      width: 100%;
-      background: #f8fafc;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 13px;
-      overflow: hidden;
-      transition: all 0.2s ease;
-    }
-
-    .email-input-group:focus-within {
-      background: #ffffff;
-      border-color: #1d68f5;
-      box-shadow: 0 0 0 4px rgba(29, 104, 245, 0.12);
-    }
-
-    .email-input-field {
-      flex: 1;
-      border: none !important;
-      background: transparent !important;
-      padding: 12px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      color: #0f172a;
-      outline: none;
-      min-width: 0;
-    }
-
-    .email-domain-addon {
-      background: #e0f2fe;
-      color: #0369a1;
-      font-weight: 800;
-      font-size: 13px;
-      padding: 0 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-left: 1.5px solid #bae6fd;
-      user-select: none;
-      white-space: nowrap;
-    }
-
-    /* NÚT BẤM VỚI SPINNER */
-    .btn-submit-main {
-      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 13.5px;
-      padding: 12px 20px;
-      border-radius: 13px;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 6px 18px -3px rgba(29, 104, 245, 0.35);
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      white-space: nowrap;
-    }
-
-    .btn-submit-main:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 22px -4px rgba(29, 104, 245, 0.45);
-    }
-
-    .btn-submit-main:disabled,
-    .btn-submit-main.btn-loading {
-      opacity: 0.85;
-      cursor: not-allowed !important;
-      transform: none !important;
-      box-shadow: none !important;
-    }
-
-    .btn-full {
-      width: 100%;
-      padding: 13px;
-      margin-top: 8px;
-      font-size: 14px;
-    }
-
-    .spinner-loader {
-      width: 16px;
-      height: 16px;
-      border: 2.5px solid rgba(255, 255, 255, 0.35);
-      border-top-color: #ffffff;
-      border-radius: 50%;
-      display: inline-block;
-      animation: spinAnim 0.75s linear infinite;
-    }
-
-    @keyframes spinAnim {
-      to { transform: rotate(360deg); }
-    }
-
-    /* KHUNG THẺ KẾT QUẢ */
-    .result-card-box {
-      background: #ffffff;
-      border-radius: 18px;
-      padding: 20px 18px;
-      border: 1.5px solid #e0f2fe;
-      box-shadow: 0 10px 24px -6px rgba(2, 132, 199, 0.08);
-      margin-top: 18px;
-      text-align: left;
-      animation: fadeInScale 0.25s ease;
-    }
-
-    @keyframes fadeInScale {
-      from { opacity: 0; transform: scale(0.98); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    .result-badge-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px dashed #e2e8f0;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .result-lead-title {
-      font-size: 11px;
-      font-weight: 800;
-      color: #0284c7;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .badge-actions-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .status-badge {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 14px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .badge-attended {
-      background: #dcfce7;
-      color: #15803d;
-      border: 1px solid #bbf7d0;
-    }
-
-    .badge-pending {
-      background: #fef3c7;
-      color: #b45309;
-      border: 1px solid #fde68a;
-    }
-
-    .btn-feedback-trigger {
-      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 5px 12px;
-      border-radius: 20px;
-      border: none;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      box-shadow: 0 4px 10px rgba(217, 119, 6, 0.25);
-      transition: all 0.2s ease;
-    }
-
-    .btn-feedback-trigger:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 14px rgba(217, 119, 6, 0.35);
-      filter: brightness(1.05);
-    }
-
-    .student-highlight-name {
-      font-size: 16px;
-      font-weight: 800;
-      color: #0f172a;
-      letter-spacing: -0.2px;
-      margin-bottom: 2px;
-    }
-
-    .student-meta-sub {
-      font-size: 12px;
-      color: #64748b;
-      font-weight: 600;
-      margin-bottom: 14px;
-      line-height: 1.5;
-    }
-
-    .student-meta-sub span {
-      color: #0f172a;
-    }
-
-    .info-grid-list {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      font-size: 12.5px;
-    }
-
-    .info-grid-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .info-label {
-      color: #64748b;
-      font-weight: 600;
-      min-width: 90px;
-      flex-shrink: 0;
-    }
-
-    .info-value {
-      font-weight: 700;
-      color: #0f172a;
-      text-align: right;
-      word-break: break-word;
-    }
-
-    .score-pill {
-      background: #fee2e2;
-      color: #b91c1c;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      display: inline-block;
-    }
-
-    /* KHUNG CHECK-IN / CHECK-OUT QR ĐỘNG CHO SINH VIÊN */
-    .qr-action-panel {
-      margin-top: 14px;
-      background: #f0f9ff;
-      border: 1.5px solid #bae6fd;
-      border-radius: 14px;
-      padding: 14px;
-    }
-
-    .qr-action-title {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #0369a1;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .qr-btn-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .btn-qr-scan {
-      padding: 10px 10px;
-      border-radius: 11px;
-      border: none;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      transition: all 0.2s ease;
-    }
-
-    .btn-qr-scan.checkin {
-      background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%);
-      color: #ffffff;
-    }
-
-    .btn-qr-scan.checkout {
-      background: linear-gradient(135deg, #059669 0%, #047857 100%);
-      color: #ffffff;
-    }
-
-    .btn-qr-scan.done {
-      background: #dcfce7;
-      color: #15803d;
-      border: 1px solid #86efac;
-      cursor: default;
-    }
-
-    .time-stamp-note {
-      font-size: 11px;
-      color: #94a3b8;
-      text-align: right;
-      margin-top: 8px;
-      font-weight: 500;
-    }
-
-    /* GIAO DIỆN ĐIỂM DANH DÀNH RIÊNG CHO CTV */
-    .ctv-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: #f1f5f9;
-      padding: 5px;
-      border-radius: 14px;
-      margin-bottom: 16px;
-    }
-
-    .ctv-tab-btn {
-      padding: 10px 8px;
-      border: none;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      background: transparent;
-      color: #475569;
-      transition: all 0.2s ease;
-    }
-
-    .ctv-tab-btn.active {
-      background: #ffffff;
-      color: #0284c7;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-    }
-
-    .qr-display-card {
-      background: #f8fafc;
-      border: 2px dashed #7dd3fc;
-      border-radius: 18px;
-      padding: 18px;
-      text-align: center;
-    }
-
-    .qr-canvas-wrap {
-      display: inline-flex;
-      padding: 14px;
-      background: #ffffff;
-      border-radius: 16px;
-      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.12);
-      margin: 10px 0;
-    }
-
-    .qr-timer-pill {
-      display: inline-block;
-      background: #fee2e2;
-      color: #b91c1c;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 4px 12px;
-      border-radius: 20px;
-      margin-top: 6px;
-    }
-
-    .ctv-stats-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .ctv-stat-box {
-      flex: 1;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 8px;
-      text-align: center;
-    }
-
-    .ctv-list-box {
-      max-height: 360px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      text-align: left;
-    }
-
-    .ctv-sv-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 12px;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      background: #ffffff;
-    }
-
-    .ctv-sv-row.checked {
-      background: #f0fdf4;
-      border-color: #bbf7d0;
-    }
-
-    /* 3. MODAL POPUP PHẢN HỒI KẾT QUẢ THAM GIA & CTV & CAMERA */
-    .modal-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(15, 23, 42, 0.6);
-      backdrop-filter: blur(6px);
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      opacity: 0;
-      visibility: hidden;
-      transition: all 0.25s ease;
-    }
-
-    .modal-overlay.active {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .modal-card {
-      background: #ffffff;
-      width: 100%;
-      max-width: 440px;
-      border-radius: 22px;
-      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
-      border: 1px solid rgba(226, 232, 240, 0.9);
-      padding: 24px 22px;
-      text-align: left;
-      transform: translateY(20px) scale(0.97);
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .modal-overlay.active .modal-card {
-      transform: translateY(0) scale(1);
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px dashed #e2e8f0;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-    }
-
-    .modal-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: #0f172a;
-      letter-spacing: -0.2px;
-    }
-
-    .btn-close-modal {
-      background: #f1f5f9;
-      border: none;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      color: #64748b;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .btn-close-modal:hover {
-      background: #e2e8f0;
-      color: #0f172a;
-    }
-
-    .modal-select {
-      width: 100%;
-      font-size: 13.5px;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1.5px solid #e2e8f0;
-      background-color: #f8fafc;
-      font-weight: 600;
-      color: #0f172a;
-      outline: none;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .modal-select:focus {
-      background-color: #ffffff;
-      border-color: #1d68f5;
-      box-shadow: 0 0 0 4px rgba(29, 104, 245, 0.12);
-    }
-
-    .modal-textarea {
-      width: 100%;
-      font-size: 13px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1.5px solid #e2e8f0;
-      background-color: #f8fafc;
-      font-weight: 500;
-      color: #0f172a;
-      outline: none;
-      resize: vertical;
-      min-height: 85px;
-      transition: all 0.2s ease;
-      font-family: inherit;
-    }
-
-    .modal-textarea:focus {
-      background-color: #ffffff;
-      border-color: #1d68f5;
-      box-shadow: 0 0 0 4px rgba(29, 104, 245, 0.12);
-    }
-
-    .file-input-wrapper {
-      background: #f8fafc;
-      border: 1.5px dashed #cbd5e1;
-      border-radius: 12px;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .file-input-wrapper:hover {
-      background: #f0f9ff;
-      border-color: #0284c7;
-    }
-
-    .file-input-wrapper input[type="file"] {
-      display: none;
-    }
-
-    .file-label-text {
-      font-size: 12px;
-      color: #475569;
-      font-weight: 600;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      flex: 1;
-    }
-
-    /* 4. FOOTER 3 CỘT */
-    .portal-footer {
-      width: 100%;
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 18px 12px 10px 12px;
-      color: #64748b;
-      font-size: 11.5px;
-      text-align: center;
-    }
-
-    .footer-grid {
-      display: flex;
-      justify-content: space-between;
-      text-align: left;
-      gap: 24px;
-      border-bottom: 1px solid rgba(2, 132, 199, 0.15);
-      padding-bottom: 14px;
-      margin-bottom: 12px;
-    }
-
-    .f-header {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      margin-bottom: 5px;
-      color: #0369a1;
-      letter-spacing: 0.3px;
-    }
-
-    .f-subtext {
-      color: #475569;
-      font-weight: 500;
-      line-height: 1.5;
-    }
-
-    .portal-footer a {
-      color: #0284c7;
-      text-decoration: none;
-      font-weight: 600;
-      transition: color 0.15s ease;
-    }
-
-    .portal-footer a:hover {
-      color: #0369a1;
-      text-decoration: underline;
-    }
-
-    .copyright-line {
-      font-weight: 700;
-      color: #475569;
-      font-size: 11.5px;
-      letter-spacing: 0.2px;
-    }
-
-    .author-line {
-      font-style: italic;
-      opacity: 0.8;
-      font-size: 10.5px;
-      margin-top: 3px;
-      color: #64748b;
-    }
-
-    @media (max-width: 768px) {
-      body { padding: 14px 14px 16px 14px; }
-      .brand-text-identity { font-size: 10.5px; }
-      .live-pulse-badge { display: none; }
-      .footer-grid { flex-direction: column; gap: 14px; }
-      .robot-speech-bubble { font-size: 11.5px; padding: 7px 14px; white-space: normal; text-align: center; }
-    }
+    * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body { min-height: 100vh; width: 100%; background-color: #f8fafc; background-image: radial-gradient(at 0% 0%, rgba(224, 242, 254, 0.7) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(238, 242, 255, 0.6) 0px, transparent 50%), linear-gradient(to right, rgba(226, 232, 240, 0.45) 1px, transparent 1px), linear-gradient(to bottom, rgba(226, 232, 240, 0.45) 1px, transparent 1px); background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px; color: #0f172a; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 16px 20px; }
+    .top-header-strip { width: 100%; max-width: 1240px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 4px 6px 14px 6px; gap: 10px; }
+    .brand-id-cluster { display: inline-flex; align-items: center; gap: 12px; }
+    .brand-logo-unified { height: 42px; max-width: 160px; width: auto; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(2, 132, 199, 0.18)); }
+    .vertical-brand-divider { width: 1.5px; height: 26px; background: #cbd5e1; margin: 0 2px; }
+    .brand-text-identity { font-size: 12.5px; font-weight: 800; color: #1e3a8a; letter-spacing: 0.35px; text-transform: uppercase; line-height: 1.35; }
+    .header-right-actions { display: inline-flex; align-items: center; gap: 8px; }
+    .live-pulse-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(236, 253, 245, 0.9); color: #059669; font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: 20px; border: 1px solid #a7f3d0; }
+    .pulse-dot-small { width: 7px; height: 7px; background: #10b981; border-radius: 50%; animation: pulseDotAnim 1.8s infinite; }
+    @keyframes pulseDotAnim { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); } 70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); } }
+    .btn-ctv-header { background: #0f172a; color: #ffffff; border: none; font-size: 11.5px; font-weight: 800; padding: 7px 14px; border-radius: 20px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18); white-space: nowrap; }
+    .main-center-wrapper { width: 100%; max-width: 520px; margin: auto; padding: 12px 0 20px 0; }
+    .portal-card { width: 100%; background: #ffffff; border-radius: 26px; box-shadow: 0 20px 48px -12px rgba(29, 104, 245, 0.12); border: 1px solid rgba(226, 232, 240, 0.85); padding: 30px 26px; position: relative; text-align: center; }
+    .robot-mascot-container { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 4px 0 16px; cursor: pointer; user-select: none; }
+    .robot-speech-bubble { position: relative; margin-bottom: 12px; background: #ffffff; color: #0284c7; font-size: 13px; font-weight: 800; padding: 8px 22px; border-radius: 999px; box-shadow: 0 8px 24px -4px rgba(56, 189, 248, 0.25); border: 1.5px solid #bae6fd; display: inline-flex; align-items: center; gap: 6px; animation: bubbleFloat 3.2s ease-in-out infinite; z-index: 2; white-space: nowrap; }
+    .robot-speech-bubble::after { content: ''; position: absolute; bottom: -7px; left: 50%; transform: translateX(-50%); border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 7px solid #ffffff; }
+    @keyframes bubbleFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    .robot-svg-wrap { width: 110px; height: 110px; animation: botFloat 3.4s ease-in-out infinite; filter: drop-shadow(0 10px 20px rgba(56, 189, 248, 0.2)); }
+    .robot-shadow { width: 60px; height: 10px; background: radial-gradient(ellipse at center, rgba(37, 99, 235, 0.25) 0%, transparent 72%); border-radius: 50%; margin-top: -4px; animation: botShadow 3.4s ease-in-out infinite; }
+    @keyframes botFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+    @keyframes botShadow { 0%, 100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(0.72); opacity: 0.35; } }
+    .robot-eyes-anim { transform-origin: 50px 42px; animation: botBlink 4s infinite ease-in-out; }
+    @keyframes botBlink { 0%, 94%, 98%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+    .robot-hand-anim { transform-origin: 78px 66px; animation: handWave 1.8s ease-in-out infinite alternate; }
+    @keyframes handWave { 0% { transform: rotate(0deg); } 100% { transform: rotate(-18deg); } }
+    .header-minimal { margin: 6px 0 22px; }
+    .header-sub-tag { font-size: 11.5px; font-weight: 800; color: #0284c7; letter-spacing: 0.09em; text-transform: uppercase; margin-bottom: 8px; display: inline-block; background: #f0f9ff; padding: 4px 12px; border-radius: 12px; border: 1px solid #e0f2fe; }
+    .program-heading { font-size: 19px; font-weight: 800; color: #0f172a; line-height: 1.45; text-align: center; text-transform: uppercase; white-space: pre-line; text-wrap: balance; max-width: 95%; margin: 0 auto; }
+    .location-badge-pill { display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; font-size: 12px; font-weight: 700; color: #0369a1; background: #e0f2fe; padding: 4px 12px; border-radius: 12px; }
+    .alert-banner { border-radius: 14px; padding: 12px 16px; font-size: 12.5px; font-weight: 600; line-height: 1.45; display: flex; align-items: flex-start; gap: 10px; margin-bottom: 16px; text-align: left; }
+    .alert-banner.warning { background: #fefce8; color: #854d0e; border: 1px solid #fef08a; }
+    .alert-banner.danger { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    .alert-banner.success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .verify-reminder-box { background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 13px; padding: 11px 13px; margin-bottom: 14px; display: flex; align-items: flex-start; gap: 9px; font-size: 12px; line-height: 1.5; color: #92400e; font-weight: 600; }
+    .verify-reminder-box strong { color: #b45309; font-weight: 800; }
+    .form-group { margin-bottom: 16px; text-align: left; }
+    .input-label { display: block; font-size: 11px; font-weight: 800; color: #475569; margin-bottom: 6px; letter-spacing: 0.4px; text-transform: uppercase; }
+    .input-row { display: flex; gap: 10px; }
+    .form-control-custom { width: 100%; font-size: 14px; padding: 12px 16px; border-radius: 13px; border: 1.5px solid #e2e8f0; background-color: #f8fafc; font-weight: 600; color: #0f172a; outline: none; }
+    .form-control-custom:focus { background-color: #ffffff; border-color: #1d68f5; box-shadow: 0 0 0 4px rgba(29, 104, 245, 0.12); }
+    .form-control-custom:disabled { background-color: #f1f5f9; color: #94a3b8; cursor: not-allowed; }
+    .session-options-box { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+    .session-checkbox-item { display: flex; align-items: center; gap: 10px; background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 10px 14px; cursor: pointer; font-size: 13px; font-weight: 600; color: #0f172a; }
+    .session-checkbox-item input[type="checkbox"] { width: 17px; height: 17px; accent-color: #1d68f5; flex-shrink: 0; }
+    .email-input-group { display: flex; align-items: stretch; width: 100%; background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 13px; overflow: hidden; }
+    .email-input-field { flex: 1; border: none !important; background: transparent !important; padding: 12px 14px; font-size: 14px; font-weight: 600; color: #0f172a; outline: none; min-width: 0; }
+    .email-domain-addon { background: #e0f2fe; color: #0369a1; font-weight: 800; font-size: 13px; padding: 0 14px; display: flex; align-items: center; border-left: 1.5px solid #bae6fd; white-space: nowrap; }
+    .btn-submit-main { background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%); color: #ffffff; font-weight: 700; font-size: 13.5px; padding: 12px 20px; border-radius: 13px; border: none; cursor: pointer; box-shadow: 0 6px 18px -3px rgba(29, 104, 245, 0.35); display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; }
+    .btn-submit-main:disabled, .btn-submit-main.btn-loading { opacity: 0.85; cursor: not-allowed !important; }
+    .btn-full { width: 100%; padding: 13px; margin-top: 8px; font-size: 14px; }
+    .spinner-loader { width: 16px; height: 16px; border: 2.5px solid rgba(255, 255, 255, 0.35); border-top-color: #ffffff; border-radius: 50%; display: inline-block; animation: spinAnim 0.75s linear infinite; }
+    @keyframes spinAnim { to { transform: rotate(360deg); } }
+    .result-card-box { background: #ffffff; border-radius: 18px; padding: 20px 18px; border: 1.5px solid #e0f2fe; box-shadow: 0 10px 24px -6px rgba(2, 132, 199, 0.08); margin-top: 18px; text-align: left; }
+    .result-badge-strip { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px dashed #e2e8f0; padding-bottom: 12px; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
+    .result-lead-title { font-size: 11px; font-weight: 800; color: #0284c7; text-transform: uppercase; display: flex; align-items: center; gap: 6px; }
+    .badge-actions-wrap { display: flex; align-items: center; gap: 8px; }
+    .status-badge { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 14px; display: inline-flex; align-items: center; gap: 4px; }
+    .badge-attended { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+    .badge-pending { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+    .btn-feedback-trigger { background: linear-gradient(135deg, #d97706 0%, #b45309 100%); color: #ffffff; font-size: 11px; font-weight: 800; padding: 5px 12px; border-radius: 20px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+    .student-highlight-name { font-size: 16px; font-weight: 800; color: #0f172a; margin-bottom: 2px; }
+    .student-meta-sub { font-size: 12px; color: #64748b; font-weight: 600; margin-bottom: 14px; line-height: 1.5; }
+    .info-grid-list { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 9px; font-size: 12.5px; }
+    .info-grid-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .info-label { color: #64748b; font-weight: 600; min-width: 90px; flex-shrink: 0; }
+    .info-value { font-weight: 700; color: #0f172a; text-align: right; word-break: break-word; }
+    .score-pill { background: #fee2e2; color: #b91c1c; font-weight: 800; padding: 3px 8px; border-radius: 8px; font-size: 12.5px; display: inline-block; }
+    .qr-action-panel { margin-top: 14px; background: #f0f9ff; border: 1.5px solid #bae6fd; border-radius: 14px; padding: 14px; }
+    .btn-qr-scan { width: 100%; padding: 13px; border-radius: 12px; border: none; font-size: 13.5px; font-weight: 800; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+    .btn-qr-scan.checkin { background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%); color: #ffffff; box-shadow: 0 6px 16px rgba(2, 132, 199, 0.28); }
+    .btn-qr-scan.checkout { background: linear-gradient(135deg, #059669 0%, #047857 100%); color: #ffffff; box-shadow: 0 6px 16px rgba(5, 150, 105, 0.28); }
+    .btn-qr-scan.done { background: #dcfce7; color: #15803d; border: 1px solid #86efac; cursor: default; }
+    .time-stamp-note { font-size: 11px; color: #94a3b8; text-align: right; margin-top: 8px; font-weight: 500; }
+    .ctv-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #f1f5f9; padding: 5px; border-radius: 14px; margin-bottom: 16px; }
+    .ctv-tab-btn { padding: 10px 8px; border: none; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; background: transparent; color: #475569; }
+    .ctv-tab-btn.active { background: #ffffff; color: #0284c7; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08); }
+    .qr-display-card { background: #f8fafc; border: 2px dashed #7dd3fc; border-radius: 18px; padding: 18px; text-align: center; }
+    .qr-canvas-wrap { display: inline-flex; padding: 14px; background: #ffffff; border-radius: 16px; box-shadow: 0 8px 24px rgba(2, 132, 199, 0.12); margin: 10px 0; }
+    .qr-timer-pill { display: inline-block; background: #fee2e2; color: #b91c1c; font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 20px; margin-top: 6px; }
+    .ctv-stats-row { display: flex; gap: 8px; margin-bottom: 12px; }
+    .ctv-stat-box { flex: 1; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 8px; text-align: center; }
+    .ctv-list-box { max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .ctv-sv-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .ctv-sv-row.checked { background: #f0fdf4; border-color: #bbf7d0; }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(6px); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 16px; opacity: 0; visibility: hidden; transition: all 0.25s ease; }
+    .modal-overlay.active { opacity: 1; visibility: visible; }
+    .modal-card { background: #ffffff; width: 100%; max-width: 440px; border-radius: 22px; box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25); padding: 24px 22px; text-align: left; }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px dashed #e2e8f0; padding-bottom: 12px; margin-bottom: 16px; }
+    .modal-title { font-size: 16px; font-weight: 800; color: #0f172a; }
+    .btn-close-modal { background: #f1f5f9; border: none; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #64748b; cursor: pointer; }
+    .modal-select, .modal-textarea { width: 100%; font-size: 13.5px; padding: 11px 14px; border-radius: 12px; border: 1.5px solid #e2e8f0; background-color: #f8fafc; font-weight: 600; color: #0f172a; outline: none; }
+    .modal-textarea { min-height: 85px; resize: vertical; font-weight: 500; }
+    .file-input-wrapper { background: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .file-input-wrapper input[type="file"] { display: none; }
+    .file-label-text { font-size: 12px; color: #475569; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+    .portal-footer { width: 100%; max-width: 1240px; margin: 0 auto; padding: 18px 12px 10px; color: #64748b; font-size: 11.5px; text-align: center; }
+    .footer-grid { display: flex; justify-content: space-between; text-align: left; gap: 24px; border-bottom: 1px solid rgba(2, 132, 199, 0.15); padding-bottom: 14px; margin-bottom: 12px; }
+    .f-header { font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 5px; color: #0369a1; }
+    .f-subtext { color: #475569; font-weight: 500; line-height: 1.5; }
+    .portal-footer a { color: #0284c7; text-decoration: none; font-weight: 600; }
+    .copyright-line { font-weight: 700; color: #475569; font-size: 11.5px; }
+    .author-line { font-style: italic; opacity: 0.8; font-size: 10.5px; margin-top: 3px; color: #64748b; }
+    @media (max-width: 768px) { body { padding: 14px; } .brand-text-identity { font-size: 10.5px; } .live-pulse-badge { display: none; } .footer-grid { flex-direction: column; gap: 14px; } .robot-speech-bubble { font-size: 11.5px; padding: 7px 14px; white-space: normal; text-align: center; } }
   </style>
 </head>
 <body>
-
-  <!-- 1. HEADER: 1 LOGO THỐNG NHẤT, TÊN ĐOÀN HỘI UMP & NÚT CTV ĐIỂM DANH -->
   <header class="top-header-strip">
     <div class="brand-id-cluster">
-      <img alt="Logo Đại học Y Dược TP.HCM" 
-           class="brand-logo-unified" 
-           src="logo.png" 
-           onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Logo_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Y_D%C6%B0%E1%BB%A3c_TP.HCM.png/640px-Logo_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Y_D%C6%B0%E1%BB%A3c_TP.HCM.png'"/>
-
+      <img alt="Logo UMP" class="brand-logo-unified" src="logo.png" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Logo_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Y_D%C6%B0%E1%BB%A3c_TP.HCM.png/640px-Logo_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Y_D%C6%B0%E1%BB%A3c_TP.HCM.png'"/>
       <div class="vertical-brand-divider"></div>
-
-      <div class="brand-text-identity">
-        ĐOÀN THANH NIÊN – HỘI SINH VIÊN ĐẠI HỌC Y DƯỢC TP. HỒ CHÍ MINH
-      </div>
+      <div class="brand-text-identity">ĐOÀN THANH NIÊN – HỘI SINH VIÊN ĐẠI HỌC Y DƯỢC TP. HỒ CHÍ MINH</div>
     </div>
-
     <div class="header-right-actions">
-      <div class="live-pulse-badge">
-        <span class="pulse-dot-small"></span>
-        <span>Hệ thống trực tuyến</span>
-      </div>
-      <button type="button" class="btn-ctv-header" id="btnOpenCtvHeader" onclick="openCtvLoginModal()">
-        <span>🔐</span> CTV Điểm danh
-      </button>
+      <div class="live-pulse-badge"><span class="pulse-dot-small"></span><span>Hệ thống trực tuyến</span></div>
+      <button type="button" class="btn-ctv-header" id="btnOpenCtvHeader" onclick="openCtvLoginModal()"><span>🔐</span> CTV Điểm danh</button>
     </div>
   </header>
 
-  <!-- 2. CARD TRUNG TÂM -->
   <main class="main-center-wrapper">
-    <!-- HỘP THÔNG BÁO ALERT NỔI -->
     <div id="alertBox"></div>
 
-    <!-- ================================================================ -->
-    <!-- KHU VỰC DÀNH CHO SINH VIÊN (TRA CỨU, ĐĂNG KÝ & QUÉT QR)          -->
-    <!-- ================================================================ -->
+    <!-- CARD SINH VIÊN -->
     <div class="portal-card" id="studentPortalCard">
-      <!-- MASCOT ROBOT AI UMP -->
       <div class="robot-mascot-container" onclick="triggerRobotReaction()">
-        <!-- BONG BÓNG LỜI CHÀO -->
-        <div class="robot-speech-bubble" id="robotSpeech">
-          <span>👋 Xin chào! Mình là Robot AI hỗ trợ sinh viên UMP 🩺✨</span>
-        </div>
-
+        <div class="robot-speech-bubble" id="robotSpeech"><span>👋 Xin chào! Mình là Robot AI hỗ trợ sinh viên UMP 🩺✨</span></div>
         <div class="robot-svg-wrap">
           <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%; overflow: visible;">
             <defs>
-              <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="100%" stop-color="#e2f1fd"/>
-              </linearGradient>
-              <linearGradient id="primaryBlue" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#38bdf8"/>
-                <stop offset="100%" stop-color="#0284c7"/>
-              </linearGradient>
-              <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
-                <feGaussianBlur stdDeviation="1.6" result="blur"/>
-                <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-              </filter>
+              <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e2f1fd"/></linearGradient>
+              <linearGradient id="primaryBlue" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
             </defs>
-
-            <!-- 1. Cột Ăng-ten & Đèn ngọc tròn trên đầu -->
             <rect x="48.5" y="6" width="3" height="10" rx="1.5" fill="#94a3b8"/>
             <circle cx="50" cy="7" r="5" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/>
-            <circle cx="50" cy="7" r="3" fill="#38bdf8" filter="url(#softGlow)"/>
-            <circle cx="49" cy="6" r="1" fill="#ffffff"/>
-
-            <!-- 2. Thân Dưới -->
+            <circle cx="50" cy="7" r="3" fill="#38bdf8"/>
             <path d="M34 52C34 48 66 48 66 52L68 74C68 81 61 86 50 86C39 86 32 81 32 74L34 52Z" fill="url(#bodyGrad)" stroke="#bae6fd" stroke-width="2.5"/>
-
-            <!-- Vòng tròn ngực & Chữ thập đỏ Y tế -->
             <circle cx="50" cy="69" r="10" fill="#ffffff" stroke="#e0f2fe" stroke-width="1.6"/>
             <rect x="48.2" y="63" width="3.6" height="12" rx="1.8" fill="#ef4444"/>
             <rect x="44" y="67.2" width="12" height="3.6" rx="1.8" fill="#ef4444"/>
-
-            <!-- 3. Tay Trái Tựa Bên Hông -->
             <circle cx="28" cy="65" r="5" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/>
-
-            <!-- 4. Tay Phải Vẫy Chào Liền Mạch -->
             <g class="robot-hand-anim">
               <path d="M70 63C76 60 83 55 86 49" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
-              <path d="M70 63C76 60 83 55 86 49" stroke="#bae6fd" stroke-width="2" stroke-linecap="round" fill="none"/>
               <circle cx="87" cy="48" r="5.5" fill="#38bdf8"/>
-              <circle cx="84.5" cy="46" r="1.8" fill="#ffffff" opacity="0.6"/>
             </g>
-
-            <!-- 5. Hai Tai Nghe Tròn -->
             <circle cx="23" cy="36" r="6.5" fill="url(#primaryBlue)"/>
-            <circle cx="23" cy="36" r="3.2" fill="#ffffff" opacity="0.7"/>
             <circle cx="77" cy="36" r="6.5" fill="url(#primaryBlue)"/>
-            <circle cx="77" cy="36" r="3.2" fill="#ffffff" opacity="0.7"/>
-
-            <!-- 6. Đầu Robot Bầu Bĩnh -->
             <rect x="23" y="16" width="54" height="40" rx="20" fill="url(#bodyGrad)" stroke="#38bdf8" stroke-width="2.6"/>
-
-            <!-- 7. Màn Hình Visor Kính Đen -->
             <rect x="28" y="21" width="44" height="30" rx="15" fill="#0f172a"/>
-            <path d="M34 25C40 23 50 23 60 25" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.28"/>
-
-            <!-- 8. Khuôn Mặt -->
             <g class="robot-eyes-anim">
-              <path id="botEyeLeft" d="M37 36C37 32.5 41 31 44 34.5" stroke="#38bdf8" stroke-width="3.4" stroke-linecap="round" filter="url(#softGlow)" fill="none"/>
-              <path id="botEyeRight" d="M56 36C56 32.5 60 31 63 34.5" stroke="#38bdf8" stroke-width="3.4" stroke-linecap="round" filter="url(#softGlow)" fill="none"/>
+              <path id="botEyeLeft" d="M37 36C37 32.5 41 31 44 34.5" stroke="#38bdf8" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+              <path id="botEyeRight" d="M56 36C56 32.5 60 31 63 34.5" stroke="#38bdf8" stroke-width="3.4" stroke-linecap="round" fill="none"/>
             </g>
-
             <ellipse cx="34" cy="42" rx="3.5" ry="2" fill="#f87171" opacity="0.85"/>
             <ellipse cx="66" cy="42" rx="3.5" ry="2" fill="#f87171" opacity="0.85"/>
-
             <path id="botSmile" d="M47 39.5Q50 43 53 39.5" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" fill="none"/>
           </svg>
         </div>
         <div class="robot-shadow"></div>
       </div>
 
-      <!-- TIÊU ĐỀ HOẠT ĐỘNG -->
       <div class="header-minimal">
         <span class="header-sub-tag">ĐĂNG KÝ &amp; ĐIỂM DANH HOẠT ĐỘNG</span>
         <h1 class="program-heading" id="displayProgramTitle">ĐANG TẢI...</h1>
+        <div id="displayLocationBadge" class="location-badge-pill" style="display: none;">📍 <span id="displayLocationText"></span></div>
       </div>
 
-      <!-- BANNER CẢNH BÁO KHÔNG TÌM THẤY CHƯƠNG TRÌNH -->
       <div class="alert-banner danger" id="noEventNoticeBox" style="display: none;">
         <span style="font-size: 18px;">⚠️</span>
         <div>
           <strong style="color: #991b1b; font-size: 13px;">Hệ thống chưa tìm ra chương trình!</strong><br/>
-          <span style="font-size: 12px; opacity: 0.95;">
-            Đường dẫn chưa chứa mã chương trình hoặc sự kiện không tồn tại. Vui lòng kiểm tra lại liên kết hoặc liên hệ email: 
-            <a href="mailto:vpdhump@gmail.com" style="color: #1e40af; font-weight: 700; text-decoration: underline;">vpdhump@gmail.com</a> để được hỗ trợ.
-          </span>
+          <span style="font-size: 12px;">Đường dẫn chưa chứa mã chương trình hoặc sự kiện không tồn tại. Liên hệ: <a href="mailto:vpdhump@gmail.com">vpdhump@gmail.com</a></span>
         </div>
       </div>
 
-      <!-- CẢNH BÁO ĐÓNG CỔNG -->
       <div class="alert-banner warning" id="closedNoticeBox" style="display: none;">
         <span>⚠️</span>
         <div>
           <strong style="color: #854d0e;">CỔNG ĐĂNG KÝ TẠM ĐÓNG</strong><br/>
-          <span id="closedNoticeText" style="font-size: 11.5px; opacity: 0.95;">
-            Chương trình hiện đã đủ số lượng hoặc đã kết thúc đăng ký. Sinh viên đã đăng ký vẫn có thể nhập MSSV để tra cứu &amp; điểm danh QR.
-          </span>
+          <span id="closedNoticeText" style="font-size: 11.5px;">Chương trình đã đủ số lượng hoặc kết thúc đăng ký. Sinh viên đã đăng ký vẫn có thể tra cứu &amp; quét QR điểm danh.</span>
         </div>
       </div>
 
-      <!-- Ô NHẬP MSSV DUY NHẤT -->
       <div class="form-group" id="mssvSearchContainer">
         <label class="input-label" for="inputMSSV">MÃ SỐ SINH VIÊN (MSSV)</label>
         <div class="input-row">
-          <input autocomplete="off" 
-                 class="form-control-custom" 
-                 id="inputMSSV" 
-                 placeholder="Ví dụ: 2153010xxx..." 
-                 type="text"
-                 onkeydown="if(event.key==='Enter') handleCheck()"/>
-          <button class="btn-submit-main" id="btnCheck" onclick="handleCheck()">
-            <span id="btnCheckIcon">🔍</span>
-            <span id="btnCheckText">Kiểm tra</span>
-          </button>
+          <input autocomplete="off" class="form-control-custom" id="inputMSSV" placeholder="Ví dụ: 2153010xxx..." type="text" onkeydown="if(event.key==='Enter') handleCheck()"/>
+          <button class="btn-submit-main" id="btnCheck" onclick="handleCheck()"><span id="btnCheckIcon">🔍</span><span id="btnCheckText">Kiểm tra</span></button>
         </div>
       </div>
 
-      <!-- KHUNG 1: DÀNH CHO SV CHƯA ĐĂNG KÝ (FORM EMAIL/SĐT) -->
+      <!-- FORM ĐĂNG KÝ MỚI -->
       <div class="result-card-box" id="regFormContainer" style="display: none;">
         <div class="result-badge-strip">
-          <div class="result-lead-title">
-            <span>✓</span> ĐÃ XÁC THỰC SINH VIÊN
-          </div>
-          <span class="status-badge" style="background: #e0f2fe; color: #0284c7; border: 1px solid #bae6fd;">
-            Chưa đăng ký
-          </span>
+          <div class="result-lead-title"><span>✓</span> ĐÃ XÁC THỰC SINH VIÊN</div>
+          <span class="status-badge" style="background: #e0f2fe; color: #0284c7; border: 1px solid #bae6fd;">Chưa đăng ký</span>
         </div>
-
         <div class="student-highlight-name" id="regName">--</div>
-        <div class="student-meta-sub">
-          MSSV: <strong id="regMssv" style="color: #0284c7;">--</strong> | Lớp: <span id="regClass">--</span> | Trường/khoa: <span id="regFaculty">--</span>
-        </div>
+        <div class="student-meta-sub">MSSV: <strong id="regMssv" style="color: #0284c7;">--</strong> | Lớp: <span id="regClass">--</span> | Trường/khoa: <span id="regFaculty">--</span></div>
 
-        <!-- THÔNG BÁO NHẮC NHỞ ĐIỀN ĐÚNG EMAIL & SỐ ĐIỆN THOẠI -->
         <div class="verify-reminder-box">
-          <span style="font-size: 16px; line-height: 1.2;">⚠️</span>
-          <div>
-            <strong>Lưu ý quan trọng:</strong> Vui lòng kiểm tra và điền chính xác <strong>Email trường cấp (@ump.edu.vn)</strong> và <strong>Số điện thoại</strong>. Nếu nhập sai thông tin liên hệ, hệ thống sẽ <strong>không ghi nhận được thông tin tham gia</strong> của bạn.
-          </div>
+          <span style="font-size: 16px;">⚠️</span>
+          <div><strong>Lưu ý quan trọng:</strong> Vui lòng điền chính xác <strong>Email trường cấp (@ump.edu.vn)</strong> và <strong>Số điện thoại</strong>. Nếu nhập sai thông tin liên hệ, hệ thống sẽ <strong>không ghi nhận được thông tin tham gia</strong> của bạn.</div>
         </div>
 
         <div style="border-top: 1px dashed #e2e8f0; padding-top: 14px;">
-          <!-- Ô NHẬP EMAIL VỚI ĐUÔI @ump.edu.vn CỐ ĐỊNH -->
           <div class="form-group">
-            <label class="input-label" for="regEmail">
-              ĐỊA CHỈ EMAIL TRƯỜNG CẤP <span style="color: #ef4444;">*</span>
-            </label>
+            <label class="input-label" for="regEmail">ĐỊA CHỈ EMAIL TRƯỜNG CẤP <span style="color: #ef4444;">*</span></label>
             <div class="email-input-group">
-              <input autocomplete="off" 
-                     class="email-input-field" 
-                     id="regEmail" 
-                     placeholder="Ví dụ: nguyenvana" 
-                     type="text"/>
+              <input autocomplete="off" class="email-input-field" id="regEmail" placeholder="Ví dụ: nguyenvana" type="text"/>
               <div class="email-domain-addon">@ump.edu.vn</div>
             </div>
-            <span style="font-size: 11px; color: #64748b; margin-top: 5px; display: block;">
-              💡 Chỉ cần nhập tên tài khoản, hệ thống sẽ tự ghép đuôi <strong>@ump.edu.vn</strong>
-            </span>
           </div>
-
           <div class="form-group">
             <label class="input-label" for="regPhone">SỐ ĐIỆN THOẠI DI ĐỘNG <span style="color: #ef4444;">*</span></label>
             <input class="form-control-custom" id="regPhone" placeholder="0901234xxx" type="tel"/>
           </div>
-
-          <!-- KHUNG CHỌN BUỔI / THỜI GIAN THAM GIA (TỰ HIỆN KHI Ô M1 TRÊN SHEET CÓ DỮ LIỆU) -->
           <div class="form-group" id="sessionSelectGroup" style="display: none;">
             <label class="input-label">CHỌN BUỔI / THỜI GIAN THAM GIA <span style="color: #ef4444;">*</span></label>
             <div class="session-options-box" id="sessionCheckboxesContainer"></div>
           </div>
-
-          <button class="btn-submit-main btn-full" id="btnConfirm" onclick="handleRegister()">
-            <span id="btnConfirmIcon">✍️</span>
-            <span id="btnConfirmText">XÁC NHẬN ĐĂNG KÝ →</span>
-          </button>
+          <button class="btn-submit-main btn-full" id="btnConfirm" onclick="handleRegister()"><span id="btnConfirmIcon">✍️</span><span id="btnConfirmText">XÁC NHẬN ĐĂNG KÝ →</span></button>
         </div>
       </div>
 
-      <!-- KHUNG 2: DÀNH CHO SV ĐÃ ĐĂNG KÝ (TRA CỨU ĐIỂM DANH & ĐIỂM SỐ) -->
+      <!-- HỒ SƠ ĐÃ ĐĂNG KÝ & NÚT QUÉT QR DUY NHẤT -->
       <div class="result-card-box" id="statusContainer" style="display: none;">
         <div class="result-badge-strip">
-          <div class="result-lead-title">
-            <span>📋</span> HỒ SƠ THAM GIA HOẠT ĐỘNG
-          </div>
+          <div class="result-lead-title"><span>📋</span> HỒ SƠ THAM GIA HOẠT ĐỘNG</div>
           <div class="badge-actions-wrap">
             <div id="resAttend"></div>
-            <button class="btn-feedback-trigger" onclick="openFeedbackModal()">
-              <span>📢</span> Gửi phản hồi
-            </button>
+            <button class="btn-feedback-trigger" onclick="openFeedbackModal()"><span>📢</span> Gửi phản hồi</button>
           </div>
         </div>
-
         <div class="student-highlight-name" id="resName">--</div>
-        <div class="student-meta-sub">
-          MSSV: <strong id="resMssv" style="color: #0284c7;">--</strong> | Lớp: <span id="resClass">--</span> | Trường/khoa: <span id="resFaculty">--</span>
-        </div>
+        <div class="student-meta-sub">MSSV: <strong id="resMssv" style="color: #0284c7;">--</strong> | Lớp: <span id="resClass">--</span> | Trường/khoa: <span id="resFaculty">--</span></div>
 
         <div class="info-grid-list">
-          <div class="info-grid-row">
-            <span class="info-label">Email:</span>
-            <span class="info-value" id="resEmail">--</span>
-          </div>
-          <div class="info-grid-row">
-            <span class="info-label">Số điện thoại:</span>
-            <span class="info-value" id="resPhone">--</span>
-          </div>
-          <div class="info-grid-row" id="resSessionRow" style="display: none;">
-            <span class="info-label">Lịch đăng ký:</span>
-            <span class="info-value" id="resSessions" style="color: #0284c7;">--</span>
-          </div>
-          <div class="info-grid-row" style="border-top: 1px dashed #e2e8f0; padding-top: 8px;">
-            <span class="info-label">Điểm / Đánh giá:</span>
-            <span class="info-value">
-              <span class="score-pill" id="resScore">Chưa cập nhật</span>
-            </span>
-          </div>
+          <div class="info-grid-row"><span class="info-label">Email:</span><span class="info-value" id="resEmail">--</span></div>
+          <div class="info-grid-row"><span class="info-label">Số điện thoại:</span><span class="info-value" id="resPhone">--</span></div>
+          <div class="info-grid-row" id="resSessionRow" style="display: none;"><span class="info-label">Lịch đăng ký:</span><span class="info-value" id="resSessions" style="color: #0284c7;">--</span></div>
+          <div class="info-grid-row" style="border-top: 1px dashed #e2e8f0; padding-top: 8px;"><span class="info-label">Điểm / Đánh giá:</span><span class="info-value"><span class="score-pill" id="resScore">Chưa cập nhật</span></span></div>
         </div>
 
-        <!-- KHU VỰC QUÉT MÃ QR ĐỘNG 10S CHECK-IN / CHECK-OUT -->
         <div class="qr-action-panel">
-          <div class="qr-action-title">
-            <span>📷</span> ĐIỂM DANH TỰ ĐỘNG BẰNG MÃ QR TẠI HỘI TRƯỜNG
-          </div>
-          <div class="qr-btn-grid">
-            <button type="button" class="btn-qr-scan checkin" id="btnStudentCheckin" onclick="openStudentQrScanner('CHECKIN')">
-              <span>📲 Check-in đầu giờ</span>
-              <span id="lblCheckinTime" style="font-size: 10.5px; opacity: 0.9;">Quét QR 10s</span>
-            </button>
-            <button type="button" class="btn-qr-scan checkout" id="btnStudentCheckout" onclick="openStudentQrScanner('CHECKOUT')">
-              <span>🏁 Check-out cuối giờ</span>
-              <span id="lblCheckoutTime" style="font-size: 10.5px; opacity: 0.9;">Quét QR 10s</span>
-            </button>
-          </div>
+          <button type="button" class="btn-qr-scan checkin" id="btnStudentScanQr" onclick="openStudentQrScanner()">
+            <span>📷 QUÉT MÃ QR ĐIỂM DANH</span>
+            <span id="lblScanQrSub" style="font-size: 11px; opacity: 0.92; font-weight: 600;">Soi camera vào mã QR 10s tại hội trường</span>
+          </button>
         </div>
 
-        <div class="time-stamp-note">
-          Thời gian nộp: <span id="resTime">--</span>
-        </div>
+        <div class="time-stamp-note">Thời gian nộp: <span id="resTime">--</span></div>
       </div>
     </div>
 
-    <!-- ================================================================ -->
-    <!-- KHU VỰC GIAO DIỆN ĐIỂM DANH DÀNH RIÊNG CHO CTV (ẨN MẶC ĐỊNH)     -->
-    <!-- ================================================================ -->
+    <!-- CARD CTV ĐIỂM DANH -->
     <div class="portal-card" id="ctvWorkspaceCard" style="display: none;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px;">
-        <span class="header-sub-tag" style="margin: 0; background: #0f172a; color: #fff; border: none;">
-          🛡️ CTV TRỰC: <span id="lblActiveCtvName">--</span>
-        </span>
-        <button type="button" onclick="exitCtvMode()" style="background: #fee2e2; color: #b91c1c; border: none; font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 10px; cursor: pointer;">
-          Thoát CTV ✕
-        </button>
+        <span class="header-sub-tag" style="margin: 0; background: #0f172a; color: #fff; border: none;">🛡️ CTV TRỰC: <span id="lblActiveCtvName">--</span></span>
+        <button type="button" onclick="exitCtvMode()" style="background: #fee2e2; color: #b91c1c; border: none; font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 10px; cursor: pointer;">Thoát CTV ✕</button>
       </div>
-
       <h2 class="program-heading" id="ctvEventTitle" style="font-size: 16px; margin-bottom: 14px;">--</h2>
 
-      <!-- 2 MỤC CHÍNH CỦA CTV -->
       <div class="ctv-tabs">
-        <button type="button" class="ctv-tab-btn active" id="tabBtnQr" onclick="switchCtvTab('QR')">
-          📲 Mã QR Động (10s)
-        </button>
-        <button type="button" class="ctv-tab-btn" id="tabBtnList" onclick="switchCtvTab('LIST')">
-          📋 Danh sách &amp; Ngoại lai
-        </button>
+        <button type="button" class="ctv-tab-btn active" id="tabBtnQr" onclick="switchCtvTab('QR')">📲 Mã QR Động (10s)</button>
+        <button type="button" class="ctv-tab-btn" id="tabBtnList" onclick="switchCtvTab('LIST')">📋 Danh sách &amp; Tự do</button>
       </div>
 
-      <!-- MỤC 1: MÃ QR CODE TỰ ĐỘNG ĐỔI MỖI 10 GIÂY -->
       <div id="ctvTabQrPanel">
-        <div class="form-group" style="margin-bottom: 10px;">
-          <label class="input-label">LOẠI LƯỢT QUÉT HIỂN THỊ</label>
-          <select id="ctvQrModeSelect" class="modal-select" onchange="refreshDynamicQrNow()">
-            <option value="CHECKIN">📲 CHECK-IN ĐẦU GIỜ</option>
-            <option value="CHECKOUT">🏁 CHECK-OUT CUỐI GIỜ</option>
-          </select>
-        </div>
-
         <div class="form-group" id="ctvQrSessionGroup" style="display: none; margin-bottom: 12px;">
           <label class="input-label">BUỔI ĐANG TRỰC (TỪ Ô M1)</label>
           <select id="ctvQrSessionSelect" class="modal-select" onchange="refreshDynamicQrNow()"></select>
         </div>
-
         <div class="qr-display-card">
-          <div style="font-size: 12px; font-weight: 800; color: #0369a1; text-transform: uppercase;" id="qrLiveTitle">
-            MÃ QR CHECK-IN ĐẦU GIỜ
-          </div>
-          <div class="qr-canvas-wrap">
-            <div id="ctvDynamicQrBox"></div>
-          </div>
-          <div>
-            <span class="qr-timer-pill" id="qrCountdownLabel">⏳ Tự đổi mã sau: 10s</span>
-          </div>
-          <div style="font-size: 11px; color: #64748b; margin-top: 8px; font-weight: 600;">
-            Sinh viên mở link chương trình → Tra cứu MSSV → Bấm Check-in/Check-out để quét mã này
-          </div>
+          <div style="font-size: 12px; font-weight: 800; color: #0369a1; text-transform: uppercase;">📲 MÃ QR ĐIỂM DANH TỰ ĐỘNG</div>
+          <div class="qr-canvas-wrap"><div id="ctvDynamicQrBox"></div></div>
+          <div><span class="qr-timer-pill" id="qrCountdownLabel">⏳ Tự đổi mã sau: 10s</span></div>
         </div>
       </div>
 
-      <!-- MỤC 2: BẢNG TÌM KIẾM ĐIỂM DANH THAY SHEET & DUYỆT NGOẠI LAI -->
       <div id="ctvTabListPanel" style="display: none;">
         <div class="ctv-stats-row">
-          <div class="ctv-stat-box">
-            <div style="font-size: 18px; font-weight: 800; color: #16a34a;" id="ctvStatDone">0</div>
-            <div style="font-size: 10.5px; font-weight: 700; color: #64748b;">ĐÃ ĐIỂM DANH</div>
-          </div>
-          <div class="ctv-stat-box">
-            <div style="font-size: 18px; font-weight: 800; color: #0284c7;" id="ctvStatTotal">0</div>
-            <div style="font-size: 10.5px; font-weight: 700; color: #64748b;">TỔNG DANH SÁCH</div>
-          </div>
+          <div class="ctv-stat-box"><div style="font-size: 18px; font-weight: 800; color: #16a34a;" id="ctvStatDone">0</div><div style="font-size: 10.5px; font-weight: 700; color: #64748b;">ĐÃ ĐIỂM DANH</div></div>
+          <div class="ctv-stat-box"><div style="font-size: 18px; font-weight: 800; color: #0284c7;" id="ctvStatTotal">0</div><div style="font-size: 10.5px; font-weight: 700; color: #64748b;">TỔNG DANH SÁCH</div></div>
         </div>
-
-        <!-- NÚT THÊM SINH VIÊN NGOẠI LAI -->
         <div style="background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 12px; padding: 10px; margin-bottom: 12px; text-align: left;">
-          <div style="font-size: 11px; font-weight: 800; color: #0369a1; margin-bottom: 6px;">
-            ➕ DUYỆT &amp; ĐIỂM DANH SINH VIÊN NGOẠI LAI (CHƯA ĐĂNG KÝ)
-          </div>
+          <div style="font-size: 11px; font-weight: 800; color: #0369a1; margin-bottom: 6px;">➕ DUYỆT &amp; ĐIỂM DANH SINH VIÊN TỰ DO</div>
           <div style="display: flex; gap: 6px;">
-            <input type="text" id="walkInMssvInput" class="form-control-custom" placeholder="Nhập MSSV ngoại lai..." style="padding: 9px 12px; font-size: 13px;"/>
-            <button type="button" class="btn-submit-main" id="btnAddWalkIn" onclick="submitCtvWalkIn()" style="padding: 9px 14px; font-size: 12.5px;">
-              Duyệt
-            </button>
+            <input type="text" id="walkInMssvInput" class="form-control-custom" placeholder="Nhập MSSV sinh viên tự do..." style="padding: 9px 12px; font-size: 13px;"/>
+            <button type="button" class="btn-submit-main" id="btnAddWalkIn" onclick="submitCtvWalkIn()" style="padding: 9px 14px; font-size: 12.5px;">Duyệt</button>
           </div>
         </div>
-
-        <!-- TÌM KIẾM NHANH TRONG DANH SÁCH -->
         <div class="form-group" style="margin-bottom: 10px;">
           <input type="text" id="ctvSearchInput" class="form-control-custom" placeholder="🔍 Tìm nhanh theo MSSV hoặc Họ tên..." oninput="renderCtvStudentList()" style="padding: 10px 14px; font-size: 13px;"/>
         </div>
-
         <div class="ctv-list-box" id="ctvStudentListContainer"></div>
       </div>
     </div>
   </main>
 
-  <!-- MODAL 1: ĐĂNG NHẬP CTV BẰNG MÃ CHƯƠNG TRÌNH + TÊN CTV -->
+  <!-- MODAL CTV LOGIN -->
   <div class="modal-overlay" id="ctvLoginModal">
     <div class="modal-card">
-      <div class="modal-header">
-        <h3 class="modal-title">🔐 Đăng nhập CTV Điểm danh</h3>
-        <button class="btn-close-modal" onclick="closeCtvLoginModal()">✕</button>
-      </div>
-
-      <div class="form-group">
-        <label class="input-label">MÃ CHƯƠNG TRÌNH NGẪU NHIÊN *</label>
-        <input type="text" id="inputCtvEventCode" class="form-control-custom" placeholder="Nhập mã chương trình được cấp..." style="text-transform: uppercase;"/>
-      </div>
-
-      <div class="form-group">
-        <label class="input-label">TÊN CỘNG TÁC VIÊN TRỰC *</label>
-        <input type="text" id="inputCtvName" class="form-control-custom" placeholder="Ví dụ: Loan, Minh Anh..." onkeydown="if(event.key==='Enter') submitCtvLogin()"/>
-      </div>
-
-      <button class="btn-submit-main btn-full" id="btnCtvLoginSubmit" onclick="submitCtvLogin()">
-        MỞ GIAO DIỆN ĐIỂM DANH →
-      </button>
+      <div class="modal-header"><h3 class="modal-title">🔐 Đăng nhập CTV Điểm danh</h3><button class="btn-close-modal" onclick="closeCtvLoginModal()">✕</button></div>
+      <div class="form-group"><label class="input-label">MÃ CHƯƠNG TRÌNH NGẪU NHIÊN *</label><input type="text" id="inputCtvEventCode" class="form-control-custom" placeholder="Nhập mã chương trình..." style="text-transform: uppercase;"/></div>
+      <div class="form-group"><label class="input-label">TÊN CỘNG TÁC VIÊN TRỰC *</label><input type="text" id="inputCtvName" class="form-control-custom" placeholder="Ví dụ: Loan, Minh Anh..." onkeydown="if(event.key==='Enter') submitCtvLogin()"/></div>
+      <button class="btn-submit-main btn-full" id="btnCtvLoginSubmit" onclick="submitCtvLogin()">MỞ GIAO DIỆN ĐIỂM DANH →</button>
     </div>
   </div>
 
-  <!-- MODAL 2: CAMERA QUÉT MÃ QR ĐỘNG CHO SINH VIÊN -->
+  <!-- MODAL CAMERA SCANNER -->
   <div class="modal-overlay" id="studentScannerModal">
     <div class="modal-card">
-      <div class="modal-header">
-        <h3 class="modal-title" id="scannerModalTitle">📷 Quét mã QR Check-in</h3>
-        <button class="btn-close-modal" onclick="closeStudentQrScanner()">✕</button>
-      </div>
-
+      <div class="modal-header"><h3 class="modal-title" id="scannerModalTitle">📷 Quét mã QR Điểm danh</h3><button class="btn-close-modal" onclick="closeStudentQrScanner()">✕</button></div>
       <div id="studentQrReaderBox" style="width: 100%; border-radius: 14px; overflow: hidden; border: 2px solid #bae6fd;"></div>
-
-      <!-- KHUNG XÁC NHẬN SAU KHI CAMERA ĐỌC ĐƯỢC MÃ QR -->
       <div id="qrScannedConfirmBox" style="display: none; margin-top: 14px; background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 14px; padding: 14px; text-align: center;">
-        <div style="font-size: 13px; font-weight: 800; color: #15803d; margin-bottom: 4px;">
-          ✓ Đã nhận diện mã QR hợp lệ!
-        </div>
+        <div style="font-size: 13px; font-weight: 800; color: #15803d; margin-bottom: 4px;">✓ Đã nhận diện mã QR hợp lệ!</div>
         <div style="font-size: 12px; color: #334155; margin-bottom: 10px;" id="qrScannedStudentInfo">--</div>
-        <button type="button" class="btn-submit-main btn-full" id="btnConfirmScannedQr" onclick="confirmScannedQrSubmit()" style="background: #16a34a;">
-          XÁC NHẬN ĐIỂM DANH NGAY ✓
-        </button>
-      </div>
-
-      <div style="font-size: 11.5px; color: #64748b; margin-top: 10px; text-align: center; font-weight: 600;">
-        Đưa camera hướng thẳng vào mã QR đang chiếu trên màn hình hội trường
+        <button type="button" class="btn-submit-main btn-full" id="btnConfirmScannedQr" onclick="confirmScannedQrSubmit()" style="background: #16a34a;">XÁC NHẬN ĐIỂM DANH NGAY ✓</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 3: PHẢN HỒI KẾT QUẢ THAM GIA -->
+  <!-- MODAL PHẢN HỒI -->
   <div class="modal-overlay" id="feedbackModal">
     <div class="modal-card">
-      <div class="modal-header">
-        <h3 class="modal-title">Phản hồi kết quả tham gia</h3>
-        <button class="btn-close-modal" onclick="closeFeedbackModal()">✕</button>
-      </div>
-
-      <div class="form-group">
-        <label class="input-label">CHƯƠNG TRÌNH CẦN PHẢN HỒI *</label>
-        <input class="form-control-custom" id="fbEventTitle" type="text" readonly style="background-color: #f1f5f9; cursor: default;"/>
-      </div>
-
-      <div class="form-group">
-        <label class="input-label">VẤN ĐỀ GẶP PHẢI *</label>
+      <div class="modal-header"><h3 class="modal-title">Phản hồi kết quả tham gia</h3><button class="btn-close-modal" onclick="closeFeedbackModal()">✕</button></div>
+      <div class="form-group"><label class="input-label">CHƯƠNG TRÌNH *</label><input class="form-control-custom" id="fbEventTitle" type="text" readonly style="background-color: #f1f5f9;"/></div>
+      <div class="form-group"><label class="input-label">VẤN ĐỀ GẶP PHẢI *</label>
         <select class="modal-select" id="fbIssueType">
           <option value="Đã tham gia nhưng hiển thị vắng mặt">Đã tham gia nhưng hiển thị vắng mặt</option>
           <option value="Điểm số / Đánh giá chưa chính xác">Điểm số / Đánh giá chưa chính xác</option>
-          <option value="Sai sót thông tin cá nhân (Họ tên, Lớp, Khoa)">Sai sót thông tin cá nhân (Họ tên, Lớp, Khoa)</option>
-          <option value="Vấn đề khác cần hỗ trợ">Vấn đề khác cần hỗ trợ</option>
+          <option value="Sai sót thông tin cá nhân">Sai sót thông tin cá nhân</option>
+          <option value="Vấn đề khác">Vấn đề khác</option>
         </select>
       </div>
-
-      <div class="form-group">
-        <label class="input-label">CHI TIẾT PHẢN HỒI *</label>
-        <textarea class="modal-textarea" id="fbDetail" placeholder="Ghi rõ thời gian, ca trực hoặc nội dung thắc mắc..."></textarea>
-      </div>
-
-      <div class="form-group">
-        <label class="input-label">ẢNH MINH CHỨNG (ẢNH CHECK-IN / GIẤY XÁC NHẬN)</label>
-        <label class="file-input-wrapper">
-          <input type="file" id="fbEvidenceFile" accept="image/*" onchange="handleFileSelect(event)">
-          <span style="font-size: 16px;">📎</span>
-          <span class="file-label-text" id="fbFileName">Chọn tệp hình ảnh (tối đa 5MB)...</span>
-        </label>
-      </div>
-
-      <button class="btn-submit-main btn-full" id="btnSubmitFeedback" onclick="submitStudentFeedback()">
-        <span id="btnFbIcon">📤</span>
-        <span id="btnFbText">GỬI PHẢN HỒI TỚI BAN TỔ CHỨC →</span>
-      </button>
+      <div class="form-group"><label class="input-label">CHI TIẾT PHẢN HỒI *</label><textarea class="modal-textarea" id="fbDetail" placeholder="Ghi rõ nội dung thắc mắc..."></textarea></div>
+      <div class="form-group"><label class="input-label">ẢNH MINH CHỨNG</label><label class="file-input-wrapper"><input type="file" id="fbEvidenceFile" accept="image/*" onchange="handleFileSelect(event)"><span>📎</span><span class="file-label-text" id="fbFileName">Chọn ảnh (tối đa 5MB)...</span></label></div>
+      <button class="btn-submit-main btn-full" id="btnSubmitFeedback" onclick="submitStudentFeedback()"><span id="btnFbIcon">📤</span><span id="btnFbText">GỬI PHẢN HỒI →</span></button>
     </div>
   </div>
 
-  <!-- 4. FOOTER ĐỒNG BỘ 3 CỘT -->
-  <footer class="portal-footer" id="portalFooter">
+  <footer class="portal-footer">
     <div class="footer-grid">
-      <div>
-        <div class="f-header">HỆ THỐNG QUẢN LÝ HOẠT ĐỘNG</div>
-        <div class="f-subtext">ĐOÀN THANH NIÊN - HỘI SINH VIÊN ĐẠI HỌC Y DƯỢC TPHCM</div>
-      </div>
-      <div>
-        <div class="f-header">📍 ĐỊA CHỈ</div>
-        <div class="f-subtext">• 540 Ngô Gia Tự, Phường An Đông, TP. HCM</div>
-        <div class="f-subtext">• 217 Hồng Bàng, Phường Chợ Lớn, TP. HCM</div>
-      </div>
-      <div>
-        <div class="f-header">📧 LIÊN HỆ &amp; HỖ TRỢ</div>
-        <div class="f-subtext">• Đoàn - Hội: <a href="mailto:vpdhump@gmail.com">vpdhump@gmail.com</a></div>
-        <div class="f-subtext">• Fanpage: <a href="https://www.facebook.com/tuoitreyduochcm" target="_blank">Tuổi trẻ Y Dược</a></div>
-      </div>
+      <div><div class="f-header">HỆ THỐNG QUẢN LÝ HOẠT ĐỘNG</div><div class="f-subtext">ĐOÀN THANH NIÊN - HỘI SINH VIÊN ĐẠI HỌC Y DƯỢC TPHCM</div></div>
+      <div><div class="f-header">📍 ĐỊA CHỈ</div><div class="f-subtext">• 540 Ngô Gia Tự, P. An Đông, TP. HCM<br>• 217 Hồng Bàng, P. Chợ Lớn, TP. HCM</div></div>
+      <div><div class="f-header">📧 LIÊN HỆ &amp; HỖ TRỢ</div><div class="f-subtext">• Email: <a href="mailto:vpdhump@gmail.com">vpdhump@gmail.com</a><br>• Fanpage: <a href="https://www.facebook.com/tuoitreyduochcm" target="_blank">Tuổi trẻ Y Dược</a></div></div>
     </div>
     <div class="copyright-line">© 2026 VĂN PHÒNG ĐOÀN THANH NIÊN – HỘI SINH VIÊN ĐẠI HỌC Y DƯỢC TP. HỒ CHÍ MINH</div>
     <div class="author-line">The website was developed by NTCL team</div>
   </footer>
 
   <script>
-    // ======================================================================
-    // CẤU HÌNH API GOOGLE APPS SCRIPT
-    // ======================================================================
     const GAS_API_URL = "https://script.google.com/macros/s/AKfycbyykS05nWQppCQWdmBOwMNJqtrQSzZJXVKycm__H0WqvcbvIIOharGXLD5yVOLzFYH35g/exec";
-
-    const urlParams = new URLSearchParams(window.location.search);
-    const rawEventParam = urlParams.get('event');
-    const currentEvent = rawEventParam ? rawEventParam.trim() : "";
-
-    let foundStudent = null;
-    let currentRegisteredData = null;
-    let eventSessionOptions = [];
-
-    // Biến cho luồng quét QR của Sinh viên
-    let studentQrScanner = null;
-    let activeScanMode = "CHECKIN";
-    let capturedQrString = "";
-
-    // Biến cho giao diện CTV
-    let ctvSession = { code: "", name: "", salt: "", attendees: [] };
-    let qrTimerInterval = null;
-    let currentQrSlot = -1;
+    const currentEvent = (new URLSearchParams(window.location.search).get('event') || "").trim();
+    let foundStudent = null, currentRegisteredData = null, eventSessionOptions = [], selectedFileObject = null;
+    window.eventHasGpsLock = false;
 
     function triggerRobotReaction(mode = 'happy') {
-      const eyeL = document.getElementById('botEyeLeft');
-      const eyeR = document.getElementById('botEyeRight');
-      const smile = document.getElementById('botSmile');
       const bubble = document.getElementById('robotSpeech');
-
-      if (!eyeL || !eyeR || !smile) return;
-
-      if (mode === 'happy') {
-        eyeL.setAttribute('stroke-width', '4');
-        eyeR.setAttribute('stroke-width', '4');
-      } else if (mode === 'wink') {
-        if (bubble) bubble.innerHTML = "<span>🔍 Đang tra cứu dữ liệu...</span>";
-      } else if (mode === 'sad') {
-        eyeL.setAttribute('d', 'M37 35C40 37 42 37 44 35');
-        eyeR.setAttribute('d', 'M56 35C59 37 61 37 63 35');
-        if (bubble) bubble.innerHTML = "<span>🥺 Chưa tìm thấy dữ liệu bạn ơi!</span>";
-      }
-
-      setTimeout(() => {
-        eyeL.setAttribute('stroke-width', '3.4');
-        eyeR.setAttribute('stroke-width', '3.4');
-        eyeL.setAttribute('d', 'M37 36C37 32.5 41 31 44 34.5');
-        eyeR.setAttribute('d', 'M56 36C56 32.5 60 31 63 34.5');
-        if (bubble) bubble.innerHTML = "<span>👋 Xin chào! Mình là Robot AI hỗ trợ sinh viên UMP 🩺✨</span>";
-      }, 3500);
+      if (!bubble) return;
+      if (mode === 'wink') bubble.innerHTML = "<span>🔍 Đang tra cứu dữ liệu...</span>";
+      else if (mode === 'sad') bubble.innerHTML = "<span>🥺 Chưa tìm thấy dữ liệu bạn ơi!</span>";
+      setTimeout(() => { bubble.innerHTML = "<span>👋 Xin chào! Mình là Robot AI hỗ trợ sinh viên UMP 🩺✨</span>"; }, 3500);
     }
 
     function showAlert(msg, type = 'danger') {
       const icon = type === 'success' ? '✓' : (type === 'warning' ? '⚠️' : '✕');
       const alertBox = document.getElementById('alertBox');
-      alertBox.innerHTML = `
-        <div class="alert-banner ${type}">
-          <span>${icon}</span>
-          <div>${msg}</div>
-        </div>
-      `;
+      alertBox.innerHTML = `<div class="alert-banner ${type}"><span>${icon}</span><div>${msg}</div></div>`;
       alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
-    function clearAlert() {
-      document.getElementById('alertBox').innerHTML = '';
-    }
+    function clearAlert() { document.getElementById('alertBox').innerHTML = ''; }
 
-    // Tự động kiểm tra URL tham số và tải cấu hình sự kiện
     window.addEventListener('DOMContentLoaded', () => {
       const titleElem = document.getElementById('displayProgramTitle');
-      const noEventBox = document.getElementById('noEventNoticeBox');
-
       if (!currentEvent) {
         titleElem.innerText = "CHƯA XÁC ĐỊNH CHƯƠNG TRÌNH";
         titleElem.style.color = "#dc2626";
-        document.title = "Chưa tìm ra chương trình - UMP";
-
-        if (noEventBox) noEventBox.style.display = 'flex';
-
-        const inputEl = document.getElementById('inputMSSV');
-        const btnEl = document.getElementById('btnCheck');
-        const btnCtv = document.getElementById('btnOpenCtvHeader');
-        if (inputEl) {
-          inputEl.disabled = true;
-          inputEl.placeholder = "Vui lòng truy cập từ liên kết hợp lệ...";
-        }
-        if (btnEl) {
-          btnEl.disabled = true;
-          btnEl.style.opacity = "0.5";
-          btnEl.style.cursor = "not-allowed";
-        }
-        if (btnCtv) btnCtv.style.display = 'none';
-
-        triggerRobotReaction('sad');
+        document.getElementById('noEventNoticeBox').style.display = 'flex';
+        document.getElementById('inputMSSV').disabled = true;
+        document.getElementById('btnCheck').disabled = true;
+        document.getElementById('btnOpenCtvHeader').style.display = 'none';
         return;
       }
 
-      const apiUrl = `${GAS_API_URL}?action=initEvent&event=${encodeURIComponent(currentEvent)}`;
-
-      fetch(apiUrl, { method: "GET", redirect: "follow" })
+      fetch(`${GAS_API_URL}?action=initEvent&event=${encodeURIComponent(currentEvent)}`, { redirect: "follow" })
         .then(r => r.json())
         .then(res => {
           if (res.success) {
             titleElem.innerText = res.title || currentEvent;
-            titleElem.style.color = "#0f172a";
-            document.title = (res.title || currentEvent);
+            document.title = res.title || currentEvent;
             document.getElementById('fbEventTitle').value = res.title || currentEvent;
+            window.eventHasGpsLock = Boolean(res.hasGpsLock);
 
-            // Xử lý hiển thị danh sách chọn buổi / thời gian nếu ô M1 có dữ liệu
-            eventSessionOptions = res.sessionOptions || [];
-            const sessionGroup = document.getElementById('sessionSelectGroup');
-            const sessionContainer = document.getElementById('sessionCheckboxesContainer');
-
-            if (eventSessionOptions.length > 0 && sessionGroup && sessionContainer) {
-              sessionContainer.innerHTML = eventSessionOptions.map(opt => {
-                const isDisabled = opt.isFull ? 'disabled' : '';
-                const opacityStyle = opt.isFull ? 'opacity: 0.55; cursor: not-allowed; background: #f1f5f9;' : '';
-                const labelText = opt.lockReason || (opt.max ? `Đã đủ (${opt.count}/${opt.max})` : 'Đã đủ');
-                const badgeFull = opt.isFull 
-                  ? `<span style="margin-left: auto; font-size: 11px; color: #dc2626; font-weight: 800; background: #fee2e2; padding: 2px 8px; border-radius: 8px; white-space: nowrap;">${labelText}</span>` 
-                  : '';
-
-                return `
-                  <label class="session-checkbox-item" style="${opacityStyle}">
-                    <input type="checkbox" name="regSession" value="${opt.name.replace(/"/g, '&quot;')}" ${isDisabled}>
-                    <span>${opt.name}</span>${badgeFull}
-                  </label>
-                `;
-              }).join('');
-              sessionGroup.style.display = 'block';
+            if (res.locationName) {
+              document.getElementById('displayLocationText').innerText = res.locationName;
+              document.getElementById('displayLocationBadge').style.display = 'inline-flex';
             }
 
+            eventSessionOptions = res.sessionOptions || [];
+            if (eventSessionOptions.length > 0) {
+              document.getElementById('sessionCheckboxesContainer').innerHTML = eventSessionOptions.map(opt => {
+                const badge = opt.isFull ? `<span style="margin-left:auto;font-size:11px;color:#dc2626;font-weight:800;background:#fee2e2;padding:2px 8px;border-radius:8px;">${opt.lockReason || 'Đã đủ'}</span>` : '';
+                return `<label class="session-checkbox-item" style="${opt.isFull ? 'opacity:0.55;cursor:not-allowed;background:#f1f5f9;' : ''}"><input type="checkbox" name="regSession" value="${opt.name.replace(/"/g, '&quot;')}" ${opt.isFull ? 'disabled' : ''}><span>${opt.name}</span>${badge}</label>`;
+              }).join('');
+              document.getElementById('sessionSelectGroup').style.display = 'block';
+            }
             if (!res.isOpen) {
-              document.getElementById('closedNoticeText').innerText = res.message || "Cổng đăng ký chương trình hiện đã đủ số lượng tham gia!";
+              document.getElementById('closedNoticeText').innerText = res.message || "Cổng đăng ký đã đóng.";
               document.getElementById('closedNoticeBox').style.display = 'flex';
             }
           } else {
             titleElem.innerText = "HỆ THỐNG CHƯA TÌM RA CHƯƠNG TRÌNH";
             titleElem.style.color = "#dc2626";
-            if (noEventBox) noEventBox.style.display = 'flex';
-            
-            const inputEl = document.getElementById('inputMSSV');
-            const btnEl = document.getElementById('btnCheck');
-            if (inputEl) inputEl.disabled = true;
-            if (btnEl) btnEl.disabled = true;
-            triggerRobotReaction('sad');
+            document.getElementById('noEventNoticeBox').style.display = 'flex';
+            document.getElementById('inputMSSV').disabled = true;
+            document.getElementById('btnCheck').disabled = true;
           }
-        })
-        .catch(err => {
-          console.warn("Không kết nối được cấu hình ban đầu:", err);
-          titleElem.innerText = currentEvent;
-          document.getElementById('fbEventTitle').value = currentEvent;
-        });
+        }).catch(() => { titleElem.innerText = currentEvent; });
     });
 
-    function updateStudentQrButtons(d) {
-      const btnIn = document.getElementById('btnStudentCheckin');
-      const lblIn = document.getElementById('lblCheckinTime');
-      const btnOut = document.getElementById('btnStudentCheckout');
-      const lblOut = document.getElementById('lblCheckoutTime');
-
-      if (d.checkinTime) {
-        btnIn.className = "btn-qr-scan done";
-        btnIn.disabled = true;
-        btnIn.children[0].innerText = "✓ Đã Check-in";
-        lblIn.innerText = `Lúc ${d.checkinTime}`; } else { btnIn.className = "btn-qr-scan checkin"; btnIn.disabled = false; btnIn.children[0].innerText = "📲 Check-in đầu giờ"; lblIn.innerText = "Bấm để quét QR"; }  if (d.checkoutTime) { btnOut.className = "btn-qr-scan done"; btnOut.disabled = true; btnOut.children[0].innerText = "✓ Đã Check-out"; lblOut.innerText = `Lúc ${d.checkoutTime}`;
-      } else {
-        btnOut.className = "btn-qr-scan checkout";
-        btnOut.disabled = false;
-        btnOut.children[0].innerText = "🏁 Check-out cuối giờ";
-        lblOut.innerText = "Bấm để quét QR";
-      }
-    }
-
-    // Bấm nút kiểm tra MSSV
     function handleCheck() {
-      if (!currentEvent) {
-        return showAlert('Hệ thống chưa tìm ra chương trình, liên hệ email: vpdhump@gmail.com', 'danger');
-      }
-
       const inputEl = document.getElementById('inputMSSV');
       const cleanMSSV = inputEl.value.replace(/['"\s]/g, '').toUpperCase();
-
-      if (!cleanMSSV) {
-        return showAlert('Vui lòng nhập Mã số sinh viên (MSSV)!', 'warning');
-      }
+      if (!cleanMSSV) return showAlert('Vui lòng nhập Mã số sinh viên (MSSV)!', 'warning');
 
       clearAlert();
       document.getElementById('regFormContainer').style.display = 'none';
       document.getElementById('statusContainer').style.display = 'none';
-
       const btn = document.getElementById('btnCheck');
-      const btnIcon = document.getElementById('btnCheckIcon');
-      const btnText = document.getElementById('btnCheckText');
-
-      btn.disabled = true;
-      inputEl.disabled = true;
-      btn.classList.add('btn-loading');
-      btnIcon.innerHTML = `<span class="spinner-loader"></span>`;
-      btnText.innerText = "Đang tìm...";
+      btn.disabled = true; inputEl.disabled = true;
+      document.getElementById('btnCheckText').innerText = "Đang tìm...";
       triggerRobotReaction('wink');
 
       fetch(`${GAS_API_URL}?action=checkMSSV&mssv=${encodeURIComponent(cleanMSSV)}&event=${encodeURIComponent(currentEvent)}`, { redirect: "follow" })
         .then(r => r.json())
         .then(res => {
-          btn.disabled = false;
-          inputEl.disabled = false;
-          btn.classList.remove('btn-loading');
-          btnIcon.innerText = "🔍";
-          btnText.innerText = "Kiểm tra";
-
-          if (!res.success) {
-            triggerRobotReaction('sad');
-            showAlert(res.message || "Không tìm thấy thông tin sinh viên!", res.isClosed ? 'warning' : 'danger');
-            return;
-          }
+          btn.disabled = false; inputEl.disabled = false;
+          document.getElementById('btnCheckText').innerText = "Kiểm tra";
+          if (!res.success) { triggerRobotReaction('sad'); return showAlert(res.message || "Không tìm thấy sinh viên!", res.isClosed ? 'warning' : 'danger'); }
 
           triggerRobotReaction('happy');
-
-          // TRƯỜNG HỢP 1: ĐÃ ĐĂNG KÝ -> HIỂN THỊ KẾT QUẢ & NÚT QUÉT QR
           if (res.status === 'ALREADY_REGISTERED') {
-            const d = res.data;
-            currentRegisteredData = d;
-
-            document.getElementById('resName').innerText = d.hoten || "Sinh viên";
+            const d = res.data; currentRegisteredData = d;
+            document.getElementById('resName').innerText = d.hoten || "--";
             document.getElementById('resMssv').innerText = d.mssv || cleanMSSV;
             document.getElementById('resClass').innerText = d.lop || "--";
             document.getElementById('resFaculty').innerText = d.truongkhoa || "--";
@@ -1805,595 +463,89 @@
             document.getElementById('resPhone').innerText = d.sdt || "--";
             document.getElementById('resScore').innerText = d.diem || "Chưa cập nhật";
             document.getElementById('resTime').innerText = d.time || "Đã ghi nhận";
-
-            const sessionRow = document.getElementById('resSessionRow');
-            if (d.sessions) {
-              document.getElementById('resSessions').innerText = d.sessions;
-              sessionRow.style.display = 'flex';
-            } else {
-              sessionRow.style.display = 'none';
-            }
-
-            const attendElem = document.getElementById('resAttend');
-            if (d.diemdanh) {
-              attendElem.innerHTML = `<span class="status-badge badge-attended">✓ ĐÃ ĐIỂM DANH</span>`;
-            } else {
-              attendElem.innerHTML = `<span class="status-badge badge-pending">Chưa điểm danh</span>`;
-            }
-
-            updateStudentQrButtons(d);
+            document.getElementById('resSessionRow').style.display = d.sessions ? 'flex' : 'none';
+            if (d.sessions) document.getElementById('resSessions').innerText = d.sessions;
+            document.getElementById('resAttend').innerHTML = d.diemdanh ? `<span class="status-badge badge-attended">✓ ĐÃ ĐIỂM DANH</span>` : `<span class="status-badge badge-pending">Chưa điểm danh</span>`;
+            if (typeof updateStudentQrButtons === "function") updateStudentQrButtons(d);
             document.getElementById('statusContainer').style.display = 'block';
-          }
-
-          // TRƯỜNG HỢP 2: CHƯA ĐĂNG KÝ -> MỞ FORM ĐIỀN EMAIL/SĐT KÈM NHẮC NHỞ
-          else if (res.status === 'NOT_REGISTERED') {
-            foundStudent = res.data;
-            currentRegisteredData = null;
-
-            document.getElementById('regName').innerText = foundStudent.hoten || "Sinh viên";
+          } else {
+            foundStudent = res.data; currentRegisteredData = null;
+            document.getElementById('regName').innerText = foundStudent.hoten || "--";
             document.getElementById('regMssv').innerText = foundStudent.mssv || cleanMSSV;
             document.getElementById('regClass').innerText = foundStudent.lop || "--";
             document.getElementById('regFaculty').innerText = foundStudent.truongkhoa || "--";
-            document.getElementById('regEmail').value = '';
-            document.getElementById('regPhone').value = '';
-
+            document.getElementById('regEmail').value = ''; document.getElementById('regPhone').value = '';
             document.querySelectorAll('input[name="regSession"]').forEach(cb => cb.checked = false);
-
             document.getElementById('regFormContainer').style.display = 'block';
           }
-        })
-        .catch(() => {
-          btn.disabled = false;
-          inputEl.disabled = false;
-          btn.classList.remove('btn-loading');
-          btnIcon.innerText = "🔍";
-          btnText.innerText = "Kiểm tra";
-          showAlert('Hệ thống đang bận hoặc lỗi kết nối. Vui lòng bấm thử lại!', 'warning');
-        });
+        }).catch(() => { btn.disabled = false; inputEl.disabled = false; document.getElementById('btnCheckText').innerText = "Kiểm tra"; showAlert('Lỗi kết nối, vui lòng thử lại!', 'warning'); });
     }
 
     function handleRegister() {
       if (!foundStudent || !currentEvent) return;
-
-      let rawEmailName = document.getElementById('regEmail').value.trim().toLowerCase();
+      let rawEmail = document.getElementById('regEmail').value.trim().toLowerCase().split('@')[0].trim();
       const phone = document.getElementById('regPhone').value.trim();
+      if (!rawEmail || !/^[a-z0-9._-]+$/.test(rawEmail)) return showAlert('Vui lòng nhập tên email trường cấp hợp lệ!', 'warning');
+      if (!phone || !/^[0-9]{9,11}$/.test(phone)) return showAlert('Vui lòng nhập Số điện thoại hợp lệ (9 - 11 số)!', 'warning');
 
-      if (rawEmailName.includes('@')) rawEmailName = rawEmailName.split('@')[0].trim();
-      if (!rawEmailName || !/^[a-z0-9._-]+$/.test(rawEmailName)) {
-        triggerRobotReaction('sad');
-        return showAlert('Vui lòng nhập tên tài khoản email trường cấp hợp lệ!', 'warning');
-      }
-
-      const fullEmail = rawEmailName + "@ump.edu.vn";
-      if (!phone || !/^[0-9]{9,11}$/.test(phone)) {
-        triggerRobotReaction('sad');
-        return showAlert('Vui lòng nhập Số điện thoại hợp lệ (9 - 11 chữ số)!', 'warning');
-      }
-
-      let selectedSessionsStr = "";
+      let sessionsStr = "";
       if (eventSessionOptions.length > 0) {
-        const checkedBoxes = Array.from(document.querySelectorAll('input[name="regSession"]:checked'));
-        if (checkedBoxes.length === 0) {
-          triggerRobotReaction('sad');
-          return showAlert('Vui lòng chọn ít nhất 1 buổi tham gia!', 'warning');
-        }
-        selectedSessionsStr = checkedBoxes.map(cb => cb.value).join(' | ');
+        const checked = Array.from(document.querySelectorAll('input[name="regSession"]:checked'));
+        if (checked.length === 0) return showAlert('Vui lòng chọn ít nhất 1 buổi tham gia!', 'warning');
+        sessionsStr = checked.map(cb => cb.value).join(' | ');
       }
 
-      clearAlert();
-      const btn = document.getElementById('btnConfirm');
-      const btnIcon = document.getElementById('btnConfirmIcon');
-      const btnText = document.getElementById('btnConfirmText');
+      const btn = document.getElementById('btnConfirm'), btnText = document.getElementById('btnConfirmText');
+      btn.disabled = true; btnText.innerText = "ĐANG GHI NHẬN...";
+      const payload = { action: "register", event: currentEvent, student: { mssv: foundStudent.mssv, hoten: foundStudent.hoten, lop: foundStudent.lop, truongkhoa: foundStudent.truongkhoa, email: rawEmail + "@ump.edu.vn", sdt: phone, sessions: sessionsStr } };
 
-      btn.disabled = true;
-      btn.classList.add('btn-loading');
-      btnIcon.innerHTML = `<span class="spinner-loader"></span>`;
-      btnText.innerText = "ĐANG GHI NHẬN HỒ SƠ...";
-
-      const payload = {
-        action: "register",
-        event: currentEvent,
-        student: {
-          mssv: foundStudent.mssv,
-          hoten: foundStudent.hoten,
-          lop: foundStudent.lop,
-          truongkhoa: foundStudent.truongkhoa,
-          email: fullEmail,
-          sdt: phone,
-          sessions: selectedSessionsStr
-        }
+      const sendReq = (attempt = 1) => {
+        fetch(GAS_API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
+          .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+          .then(res => {
+            btn.disabled = false; btnText.innerText = "XÁC NHẬN ĐĂNG KÝ →";
+            if (res.success) {
+              document.getElementById('regFormContainer').style.display = 'none';
+              const d = res.registeredData; currentRegisteredData = d;
+              document.getElementById('resName').innerText = d.hoten; document.getElementById('resMssv').innerText = d.mssv;
+              document.getElementById('resClass').innerText = d.lop; document.getElementById('resFaculty').innerText = d.truongkhoa;
+              document.getElementById('resEmail').innerText = d.email; document.getElementById('resPhone').innerText = d.sdt;
+              document.getElementById('resScore').innerText = "Chưa cập nhật"; document.getElementById('resTime').innerText = d.time;
+              document.getElementById('resAttend').innerHTML = `<span class="status-badge badge-pending">Chưa điểm danh</span>`;
+              document.getElementById('resSessionRow').style.display = d.sessions ? 'flex' : 'none';
+              if (d.sessions) document.getElementById('resSessions').innerText = d.sessions;
+              if (typeof updateStudentQrButtons === "function") updateStudentQrButtons(d);
+              document.getElementById('statusContainer').style.display = 'block';
+              showAlert('🎉 Đăng ký thành công!', 'success');
+            } else showAlert(res.message || "Đăng ký thất bại!", 'danger');
+          }).catch(() => {
+            if (attempt < 3) { btnText.innerText = `THỬ LẠI (${attempt}/2)...`; setTimeout(() => sendReq(attempt + 1), 1000); return; }
+            btn.disabled = false; btnText.innerText = "XÁC NHẬN ĐĂNG KÝ →";
+            showAlert('Kết nối bị gián đoạn, vui lòng bấm xác nhận lại!', 'warning');
+          });
       };
-
-      const sendRegisterRequest = (attempt = 1) => {
-        fetch(GAS_API_URL, {
-          method: "POST",
-          redirect: "follow",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        })
-        .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-        .then(res => {
-          btn.disabled = false;
-          btn.classList.remove('btn-loading');
-          btnIcon.innerText = "✍️";
-          btnText.innerText = "XÁC NHẬN ĐĂNG KÝ →";
-
-          if (res.success) {
-            triggerRobotReaction('happy');
-            document.getElementById('regFormContainer').style.display = 'none';
-
-            const d = res.registeredData;
-            currentRegisteredData = d;
-
-            document.getElementById('resName').innerText = d.hoten;
-            document.getElementById('resMssv').innerText = d.mssv;
-            document.getElementById('resClass').innerText = d.lop;
-            document.getElementById('resFaculty').innerText = d.truongkhoa;
-            document.getElementById('resEmail').innerText = d.email;
-            document.getElementById('resPhone').innerText = d.sdt;
-            document.getElementById('resScore').innerText = d.diem || "Chưa cập nhật";
-            document.getElementById('resTime').innerText = d.time;
-            document.getElementById('resAttend').innerHTML = `<span class="status-badge badge-pending">Chưa điểm danh</span>`;
-
-            const sessionRow = document.getElementById('resSessionRow');
-            if (d.sessions) {
-              document.getElementById('resSessions').innerText = d.sessions;
-              sessionRow.style.display = 'flex';
-            } else {
-              sessionRow.style.display = 'none';
-            }
-
-            updateStudentQrButtons(d);
-            document.getElementById('statusContainer').style.display = 'block';
-            showAlert('🎉 Đăng ký thành công! Thông tin của bạn đã được ghi nhận.', 'success');
-          } else {
-            triggerRobotReaction('sad');
-            showAlert(res.message || "Đăng ký thất bại!", 'danger');
-          }
-        })
-        .catch(() => {
-          if (attempt < 3) {
-            btnText.innerText = `ĐANG THỬ KẾT NỐI LẠI (${attempt}/2)...`;
-            setTimeout(() => sendRegisterRequest(attempt + 1), 1000);
-            return;
-          }
-          btn.disabled = false;
-          btn.classList.remove('btn-loading');
-          btnIcon.innerText = "✍️";
-          btnText.innerText = "XÁC NHẬN ĐĂNG KÝ →";
-          showAlert('Kết nối tới máy chủ Google bị gián đoạn. Vui lòng bấm Xác nhận lại!', 'warning');
-        });
-      };
-
-      sendRegisterRequest(1);
+      sendReq(1);
     }
 
-    // ======================================================================
-    // LUỒNG CAMERA QUÉT QR ĐỘNG 10 GIÂY CỦA SINH VIÊN (CHECK-IN / CHECK-OUT)
-    // ======================================================================
-    function openStudentQrScanner(mode) {
-      if (!currentRegisteredData) return;
-      activeScanMode = mode;
-      capturedQrString = "";
-
-      document.getElementById('scannerModalTitle').innerText =
-        mode === 'CHECKIN' ? "📷 Quét mã QR Check-in đầu giờ" : "🏁 Quét mã QR Check-out cuối giờ";
-      document.getElementById('qrScannedConfirmBox').style.display = 'none';
-      document.getElementById('studentScannerModal').classList.add('active');
-
-      studentQrScanner = new Html5Qrcode("studentQrReaderBox");
-      studentQrScanner.start(
-        { facingMode: "environment" },
-        { fps: 12, qrbox: { width: 220, height: 220 } },
-        (decodedText) => {
-          if (decodedText && decodedText.startsWith("UMPQR|")) {
-            capturedQrString = decodedText.trim();
-            if (studentQrScanner) {
-              studentQrScanner.stop().catch(() => {});
-            }
-            document.getElementById('qrScannedStudentInfo').innerText =
-              `${currentRegisteredData.hoten} (${currentRegisteredData.mssv}) — ${activeScanMode === 'CHECKIN' ? 'Check-in đầu giờ' : 'Check-out cuối giờ'}`;
-            document.getElementById('qrScannedConfirmBox').style.display = 'block';
-          }
-        }
-      ).catch(() => {
-        alert("Không thể mở Camera! Vui lòng cấp quyền Camera cho trình duyệt và thử lại.");
-        closeStudentQrScanner();
-      });
+    function openFeedbackModal() { document.getElementById('fbDetail').value = ""; selectedFileObject = null; document.getElementById('feedbackModal').classList.add('active'); }
+    function closeFeedbackModal() { document.getElementById('feedbackModal').classList.remove('active'); }
+    function handleFileSelect(e) {
+      const file = e.target.files[0]; if (!file) return;
+      if (file.size > 5 * 1024 * 1024) { alert("Ảnh tối đa 5MB!"); e.target.value = ""; return; }
+      const r = new FileReader();
+      r.onload = ev => { selectedFileObject = { fileBase64: ev.target.result, fileName: file.name, fileType: file.type }; document.getElementById('fbFileName').innerText = "✓ " + file.name; };
+      r.readAsDataURL(file);
     }
-
-    function closeStudentQrScanner() {
-      if (studentQrScanner) {
-        studentQrScanner.stop().catch(() => {});
-        studentQrScanner = null;
-      }
-      document.getElementById('studentScannerModal').classList.remove('active');
-    }
-
-    function confirmScannedQrSubmit() {
-      if (!capturedQrString || !currentRegisteredData) return;
-      const btn = document.getElementById('btnConfirmScannedQr');
-      btn.disabled = true;
-      btn.innerText = "⏳ ĐANG XÁC NHẬN...";
-
-      fetch(GAS_API_URL, {
-        method: "POST",
-        redirect: "follow",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          action: "studentScanQr",
-          event: currentEvent,
-          mssv: currentRegisteredData.mssv,
-          mode: activeScanMode,
-          qrCode: capturedQrString
-        })
-      })
-      .then(r => r.json())
-      .then(res => {
-        btn.disabled = false;
-        btn.innerText = "XÁC NHẬN ĐIỂM DANH NGAY ✓";
-        closeStudentQrScanner();
-
-        if (res.success) {
-          currentRegisteredData.checkinTime = res.checkinTime || currentRegisteredData.checkinTime;
-          currentRegisteredData.checkoutTime = res.checkoutTime || currentRegisteredData.checkoutTime;
-          currentRegisteredData.diemdanh = res.diemdanh;
-
-          updateStudentQrButtons(currentRegisteredData);
-          if (res.diemdanh) {
-            document.getElementById('resAttend').innerHTML = `<span class="status-badge badge-attended">✓ ĐÃ ĐIỂM DANH</span>`;
-          }
-          showAlert(res.message, 'success');
-        } else {
-          showAlert(res.message || "Xác nhận QR thất bại!", 'danger');
-        }
-      })
-      .catch(() => {
-        btn.disabled = false;
-        btn.innerText = "XÁC NHẬN ĐIỂM DANH NGAY ✓";
-        alert("Lỗi kết nối mạng, vui lòng quét lại!");
-      });
-    }
-
-    // ======================================================================
-    // GIAO DIỆN ĐIỂM DANH DÀNH RIÊNG CHO CTV (MÃ CHƯƠNG TRÌNH + TÊN CTV)
-    // ======================================================================
-    function openCtvLoginModal() {
-      if (!currentEvent) return alert("Chưa xác định chương trình!");
-      document.getElementById('ctvLoginModal').classList.add('active');
-    }
-
-    function closeCtvLoginModal() {
-      document.getElementById('ctvLoginModal').classList.remove('active');
-    }
-
-    function submitCtvLogin() {
-      const code = document.getElementById('inputCtvEventCode').value.trim().toUpperCase();
-      const name = document.getElementById('inputCtvName').value.trim();
-
-      if (!code || !name) {
-        return alert("Vui lòng nhập đầy đủ Mã chương trình và Tên CTV trực!");
-      }
-
-      const btn = document.getElementById('btnCtvLoginSubmit');
-      btn.disabled = true;
-      btn.innerText = "⏳ ĐANG KIỂM TRA MÃ...";
-
-      fetch(`${GAS_API_URL}?action=getCtvData&event=${encodeURIComponent(currentEvent)}&code=${encodeURIComponent(code)}`, { redirect: "follow" })
-        .then(r => r.json())
-        .then(res => {
-          btn.disabled = false;
-          btn.innerText = "MỞ GIAO DIỆN ĐIỂM DANH →";
-
-          if (!res.success) {
-            return alert(res.message || "Mã chương trình không chính xác!");
-          }
-
-          ctvSession = {
-            code: code,
-            name: name,
-            salt: res.secretSalt,
-            attendees: res.attendees || []
-          };
-
-          closeCtvLoginModal();
-          clearAlert();
-
-          document.getElementById('studentPortalCard').style.display = 'none';
-          document.getElementById('btnOpenCtvHeader').style.display = 'none';
-          document.getElementById('ctvWorkspaceCard').style.display = 'block';
-
-          document.getElementById('lblActiveCtvName').innerText = name;
-          document.getElementById('ctvEventTitle').innerText = res.title || currentEvent;
-
-          const sessionSel = document.getElementById('ctvQrSessionSelect');
-          const sessionGrp = document.getElementById('ctvQrSessionGroup');
-          if (res.sessions && res.sessions.length > 0) {
-            sessionSel.innerHTML = res.sessions.map(s => `<option value="${s}">${s}</option>`).join('');
-            sessionGrp.style.display = 'block';
-          } else {
-            sessionGrp.style.display = 'none';
-          }
-
-          renderCtvStudentList();
-          startDynamicQrLoop();
-        })
-        .catch(() => {
-          btn.disabled = false;
-          btn.innerText = "MỞ GIAO DIỆN ĐIỂM DANH →";
-          alert("Lỗi kết nối máy chủ, vui lòng thử lại!");
-        });
-    }
-
-    function exitCtvMode() {
-      if (qrTimerInterval) clearInterval(qrTimerInterval);
-      document.getElementById('ctvWorkspaceCard').style.display = 'none';
-      document.getElementById('studentPortalCard').style.display = 'block';
-      document.getElementById('btnOpenCtvHeader').style.display = 'inline-flex';
-    }
-
-    function switchCtvTab(tab) {
-      const btnQr = document.getElementById('tabBtnQr');
-      const btnList = document.getElementById('tabBtnList');
-      const panelQr = document.getElementById('ctvTabQrPanel');
-      const panelList = document.getElementById('ctvTabListPanel');
-
-      if (tab === 'QR') {
-        btnQr.classList.add('active');
-        btnList.classList.remove('active');
-        panelQr.style.display = 'block';
-        panelList.style.display = 'none';
-        refreshDynamicQrNow();
-      } else {
-        btnList.classList.add('active');
-        btnQr.classList.remove('active');
-        panelList.style.display = 'block';
-        panelQr.style.display = 'none';
-      }
-    }
-
-    async function sha256Hex16(str) {
-      const buf = new TextEncoder().encode(str);
-      const hashBuffer = await crypto.subtle.digest('SHA-256', buf);
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('').substring(0, 16).toUpperCase();
-    }
-
-    async function renderDynamicQrCode(slot) {
-      const mode = document.getElementById('ctvQrModeSelect').value;
-      const sessionGrp = document.getElementById('ctvQrSessionGroup');
-      const sessionName = sessionGrp.style.display !== 'none' ? document.getElementById('ctvQrSessionSelect').value : "";
-
-      document.getElementById('qrLiveTitle').innerText =
-        mode === 'CHECKIN' ? "📲 MÃ QR CHECK-IN ĐẦU GIỜ" : "🏁 MÃ QR CHECK-OUT CUỐI GIỜ";
-
-      const raw = `${currentEvent.trim().toLowerCase()}|${mode}|${sessionName}|${slot}|${ctvSession.salt}`;
-      const sig = await sha256Hex16(raw);
-      const qrPayload = `UMPQR|${mode}|${sessionName || "ALL"}|${slot}|${sig}`;
-
-      const qrBox = document.getElementById('ctvDynamicQrBox');
-      qrBox.innerHTML = "";
-      new QRCode(qrBox, {
-        text: qrPayload,
-        width: 210,
-        height: 210,
-        correctLevel: QRCode.CorrectLevel.M
-      });
-    }
-
-    function refreshDynamicQrNow() {
-      currentQrSlot = Math.floor(Date.now() / 10000);
-      renderDynamicQrCode(currentQrSlot);
-    }
-
-    function startDynamicQrLoop() {
-      if (qrTimerInterval) clearInterval(qrTimerInterval);
-      refreshDynamicQrNow();
-
-      qrTimerInterval = setInterval(() => {
-        const nowMs = Date.now();
-        const slot = Math.floor(nowMs / 10000);
-        const remain = 10 - Math.floor((nowMs % 10000) / 1000);
-        document.getElementById('qrCountdownLabel').innerText = `⏳ Tự đổi mã sau: ${remain}s`;
-
-        if (slot !== currentQrSlot) {
-          currentQrSlot = slot;
-          renderDynamicQrCode(slot);
-        }
-      }, 500);
-    }
-
-    function renderCtvStudentList() {
-      const keyword = document.getElementById('ctvSearchInput').value.trim().toLowerCase();
-      const list = ctvSession.attendees || [];
-
-      const doneCount = list.filter(x => x.diemdanh).length;
-      document.getElementById('ctvStatDone').innerText = doneCount;
-      document.getElementById('ctvStatTotal').innerText = list.length;
-
-      const filtered = list.filter(x =>
-        x.mssv.toLowerCase().includes(keyword) || x.hoten.toLowerCase().includes(keyword)
-      );
-
-      document.getElementById('ctvStudentListContainer').innerHTML = filtered.slice(0, 60).map(sv => `
-        <div class="ctv-sv-row ${sv.diemdanh ? 'checked' : ''}">
-          <div style="min-width: 0; flex: 1;">
-            <div style="font-size: 13.5px; font-weight: 800; color: #0f172a;">${sv.hoten}</div>
-            <div style="font-size: 11.5px; color: #475569; font-weight: 600;">
-              <strong>${sv.mssv}</strong> • ${sv.lop}
-            </div>
-            ${sv.sessions ? `<div style="font-size: 11px; color: #0284c7; font-weight: 600;">📅 ${sv.sessions}</div>` : ''}
-            ${sv.note ? `<div style="font-size: 10.5px; color: #15803d; font-weight: 700;">📝 ${sv.note}</div>` : ''}
-          </div>
-          ${sv.diemdanh
-            ? `<span class="status-badge badge-attended" style="white-space: nowrap;">✓ Đã điểm danh</span>`
-            : `<button type="button" class="btn-submit-main" onclick="ctvMarkPresent('${sv.mssv}')" style="padding: 8px 12px; font-size: 12px; background: #16a34a;">Điểm danh</button>`
-          }
-        </div>
-      `).join('') || `<div style="text-align: center; color: #64748b; padding: 18px; font-size: 12.5px;">Không tìm thấy sinh viên phù hợp</div>`;
-    }
-
-    function ctvMarkPresent(mssv) {
-      showAlert(`⏳ Đang điểm danh cho ${mssv}...`, 'warning');
-      fetch(GAS_API_URL, {
-        method: "POST",
-        redirect: "follow",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          action: "ctvCheckIn",
-          event: currentEvent,
-          code: ctvSession.code,
-          ctvName: ctvSession.name,
-          mssv: mssv
-        })
-      })
-      .then(r => r.json())
-      .then(res => {
-        if (res.success) {
-          showAlert(res.message, 'success');
-          const found = ctvSession.attendees.find(x => x.mssv === mssv);
-          if (found) {
-            found.diemdanh = true;
-            found.note = res.note;
-          }
-          renderCtvStudentList();
-        } else {
-          showAlert(res.message || "Lỗi điểm danh!", 'danger');
-        }
-      })
-      .catch(() => showAlert("Lỗi kết nối mạng, vui lòng bấm lại!", 'danger'));
-    }
-
-    function submitCtvWalkIn() {
-      const inputEl = document.getElementById('walkInMssvInput');
-      const mssv = inputEl.value.replace(/['"\s]/g, '').toUpperCase();
-      if (!mssv) return alert("Vui lòng nhập MSSV sinh viên ngoại lai!");
-
-      const sessionGrp = document.getElementById('ctvQrSessionGroup');
-      const sessionName = sessionGrp.style.display !== 'none' ? document.getElementById('ctvQrSessionSelect').value : "";
-
-      const btn = document.getElementById('btnAddWalkIn');
-      btn.disabled = true;
-      btn.innerText = "...";
-
-      fetch(GAS_API_URL, {
-        method: "POST",
-        redirect: "follow",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          action: "ctvAddWalkIn",
-          event: currentEvent,
-          code: ctvSession.code,
-          ctvName: ctvSession.name,
-          mssv: mssv,
-          session: sessionName
-        })
-      })
-      .then(r => r.json())
-      .then(res => {
-        btn.disabled = false;
-        btn.innerText = "Duyệt";
-
-        if (res.success) {
-          inputEl.value = "";
-          showAlert(res.message, 'success');
-          if (res.alreadyExisted) {
-            const idx = ctvSession.attendees.findIndex(x => x.mssv === res.student.mssv);
-            if (idx !== -1) ctvSession.attendees[idx] = res.student;
-          } else {
-            ctvSession.attendees.unshift(res.student);
-          }
-          renderCtvStudentList();
-        } else {
-          showAlert(res.message || "Không thể duyệt sinh viên này!", 'danger');
-        }
-      })
-      .catch(() => {
-        btn.disabled = false;
-        btn.innerText = "Duyệt";
-        showAlert("Lỗi mạng, vui lòng thử lại!", 'danger');
-      });
-    }
-
-    // ======================================================================
-    // POPUP PHẢN HỒI KHIẾU NẠI
-    // ======================================================================
-    function openFeedbackModal() {
-      const modal = document.getElementById('feedbackModal');
-      document.getElementById('fbEventTitle').value = document.getElementById('displayProgramTitle').innerText || currentEvent;
-      document.getElementById('fbDetail').value = "";
-      document.getElementById('fbEvidenceFile').value = "";
-      document.getElementById('fbFileName').innerText = "Chọn tệp hình ảnh (tối đa 5MB)...";
-      selectedFileObject = null;
-      modal.classList.add('active');
-    }
-
-    function closeFeedbackModal() {
-      document.getElementById('feedbackModal').classList.remove('active');
-    }
-
-    let selectedFileObject = null;
-    function handleFileSelect(event) {
-      const file = event.target.files[0];
-      const nameLabel = document.getElementById('fbFileName');
-      if (!file) { selectedFileObject = null; nameLabel.innerText = "Chọn tệp hình ảnh (tối đa 5MB)..."; return; }
-      if (file.size > 5 * 1024 * 1024) { alert("Dung lượng ảnh vượt quá 5MB!"); event.target.value = ""; return; }
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        selectedFileObject = { fileBase64: e.target.result, fileName: file.name, fileType: file.type || "image/jpeg" };
-        nameLabel.innerText = "✓ Đã tải: " + file.name;
-      };
-      reader.readAsDataURL(file);
-    }
-
     function submitStudentFeedback() {
       if (!currentRegisteredData) return;
-      const issueType = document.getElementById('fbIssueType').value;
       const detail = document.getElementById('fbDetail').value.trim();
-      if (!detail) return alert("Vui lòng nhập chi tiết nội dung phản hồi!");
-
-      const btn = document.getElementById('btnSubmitFeedback');
-      btn.disabled = true;
-      document.getElementById('btnFbText').innerText = "ĐANG GỬI PHẢN HỒI...";
-
-      fetch(GAS_API_URL, {
-        method: "POST",
-        redirect: "follow",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          action: "submitFeedback",
-          tabName: currentEvent,
-          mssv: currentRegisteredData.mssv,
-          hoten: currentRegisteredData.hoten,
-          issueType: issueType,
-          detail: detail,
-          fileBase64: selectedFileObject ? selectedFileObject.fileBase64 : "",
-          fileName: selectedFileObject ? selectedFileObject.fileName : "",
-          fileType: selectedFileObject ? selectedFileObject.fileType : ""
-        })
-      })
-      .then(r => r.json())
-      .then(res => {
-        btn.disabled = false;
-        document.getElementById('btnFbText').innerText = "GỬI PHẢN HỒI TỚI BAN TỔ CHỨC →";
-        if (res.success) {
-          closeFeedbackModal();
-          showAlert("🎉 " + (res.message || "Đã gửi phản hồi thành công!"), "success");
-        } else {
-          alert(res.message || "Gửi phản hồi thất bại!");
-        }
-      })
-      .catch(() => {
-        btn.disabled = false;
-        document.getElementById('btnFbText').innerText = "GỬI PHẢN HỒI TỚI BAN TỔ CHỨC →";
-        alert("Lỗi kết nối máy chủ!");
-      });
+      if (!detail) return alert("Vui lòng nhập nội dung phản hồi!");
+      const btn = document.getElementById('btnSubmitFeedback'); btn.disabled = true;
+      fetch(GAS_API_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "submitFeedback", tabName: currentEvent, mssv: currentRegisteredData.mssv, hoten: currentRegisteredData.hoten, issueType: document.getElementById('fbIssueType').value, detail, fileBase64: selectedFileObject?.fileBase64 || "", fileName: selectedFileObject?.fileName || "", fileType: selectedFileObject?.fileType || "" }) })
+        .then(r => r.json()).then(res => { btn.disabled = false; if (res.success) { closeFeedbackModal(); showAlert(res.message, "success"); } else alert(res.message); })
+        .catch(() => { btn.disabled = false; alert("Lỗi kết nối!"); });
     }
-
-    window.addEventListener('click', (e) => {
-      if (e.target === document.getElementById('feedbackModal')) closeFeedbackModal();
-      if (e.target === document.getElementById('ctvLoginModal')) closeCtvLoginModal();
-    });
   </script>
+  <script src="diemdanh.js"></script>
 </body>
 </html>
