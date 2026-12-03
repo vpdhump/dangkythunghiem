@@ -1,34 +1,52 @@
 // ==========================================================================
-// MODULE QR ĐỘNG 10 GIÂY DUY NHẤT + GPS + CTV ĐIỂM DANH
+// MODULE QR ĐỘNG 10 GIÂY + CẢNH BÁO TÂM LÝ + CTV ĐIỂM DANH (KHÔNG GPS)
 // ==========================================================================
 let studentQrScanner = null;
+let activeScanMode = "CHECKIN";
 let capturedQrString = "";
 let ctvSession = { code: "", name: "", salt: "", requireCheckout: false, attendees: [] };
 let qrTimerInterval = null;
 let currentQrSlot = -1;
 
 function updateStudentQrButtons(d) {
-  const btnScan = document.getElementById('btnStudentScanQr');
-  const lblSub = document.getElementById('lblScanQrSub');
-  if (!btnScan || !lblSub) return;
+  const btnIn = document.getElementById('btnStudentCheckin');
+  const lblIn = document.getElementById('lblCheckinTime');
+  const btnOut = document.getElementById('btnStudentCheckout');
+  const lblOut = document.getElementById('lblCheckoutTime');
+  const psychBox = document.getElementById('psychWarningBox');
+  if (!btnIn || !btnOut) return;
 
-  if (d.diemdanh) {
-    btnScan.className = "btn-qr-scan done";
-    btnScan.disabled = true;
-    btnScan.children[0].innerText = "✓ ĐÃ HOÀN TẤT ĐIỂM DANH";
-    lblSub.innerText = d.checkoutTime
-      ? `Check-in: ${d.checkinTime} • Check-out: ${d.checkoutTime}`
-      : `Đã ghi nhận lúc ${d.checkinTime}`;
-  } else if (d.checkinTime) {
-    btnScan.className = "btn-qr-scan checkout";
-    btnScan.disabled = false;
-    btnScan.children[0].innerText = "🏁 QUÉT QR CHECK-OUT CUỐI GIỜ";
-    lblSub.innerText = `Đã Check-in lúc ${d.checkinTime} • Bấm để quét Check-out`;
+  // Nút Check-in đầu giờ
+  if (d.checkinTime) {
+    btnIn.className = "btn-qr-scan done";
+    btnIn.disabled = true;
+    btnIn.children[0].innerText = "✓ Đã Check-in";
+    lblIn.innerText = `Lúc ${d.checkinTime}`;
+    if (psychBox) psychBox.style.display = "flex";
   } else {
-    btnScan.className = "btn-qr-scan checkin";
-    btnScan.disabled = false;
-    btnScan.children[0].innerText = "📷 QUÉT MÃ QR ĐIỂM DANH";
-    lblSub.innerText = "Soi camera vào mã QR 10s tại hội trường";
+    btnIn.className = "btn-qr-scan checkin";
+    btnIn.disabled = false;
+    btnIn.children[0].innerText = "📲 Check-in đầu giờ";
+    lblIn.innerText = "Bấm để quét QR";
+    if (psychBox) psychBox.style.display = "none";
+  }
+
+  // Nút Check-out cuối giờ
+  if (d.checkoutTime) {
+    btnOut.className = "btn-qr-scan done";
+    btnOut.disabled = true;
+    btnOut.children[0].innerText = "✓ Đã Check-out";
+    lblOut.innerText = `Lúc ${d.checkoutTime}`;
+  } else if (d.diemdanh && !window.eventRequireCheckout) {
+    btnOut.className = "btn-qr-scan done";
+    btnOut.disabled = true;
+    btnOut.children[0].innerText = "✓ Hoàn tất điểm danh";
+    lblOut.innerText = "Không yêu cầu Check-out";
+  } else {
+    btnOut.className = "btn-qr-scan checkout";
+    btnOut.disabled = false;
+    btnOut.children[0].innerText = "🏁 Check-out cuối giờ";
+    lblOut.innerText = "Bấm để quét QR";
   }
 }
 
@@ -42,12 +60,13 @@ async function stopScannerCleanly() {
   }
 }
 
-function openStudentQrScanner() {
+function openStudentQrScanner(mode) {
   if (!currentRegisteredData) return;
+  activeScanMode = mode || (currentRegisteredData.checkinTime ? "CHECKOUT" : "CHECKIN");
   capturedQrString = "";
 
   document.getElementById('scannerModalTitle').innerText =
-    currentRegisteredData.checkinTime ? "🏁 Quét QR Check-out cuối giờ" : "📷 Quét QR Điểm danh";
+    activeScanMode === 'CHECKIN' ? "📷 Quét QR Check-in đầu giờ" : "🏁 Quét QR Check-out cuối giờ";
   document.getElementById('qrScannedConfirmBox').style.display = 'none';
   document.getElementById('studentScannerModal').classList.add('active');
 
@@ -60,7 +79,7 @@ function openStudentQrScanner() {
         capturedQrString = decodedText.trim();
         await stopScannerCleanly();
         document.getElementById('qrScannedStudentInfo').innerText =
-          `${currentRegisteredData.hoten} (${currentRegisteredData.mssv})`;
+          `${currentRegisteredData.hoten} (${currentRegisteredData.mssv}) — ${activeScanMode === 'CHECKIN' ? 'Check-in đầu giờ' : 'Check-out cuối giờ'}`;
         document.getElementById('qrScannedConfirmBox').style.display = 'block';
       }
     }
@@ -75,38 +94,18 @@ async function closeStudentQrScanner() {
   document.getElementById('studentScannerModal').classList.remove('active');
 }
 
-function getCurrentGpsPromise() {
-  return new Promise((resolve) => {
-    if (!window.eventHasGpsLock || !navigator.geolocation) {
-      return resolve(null);
-    }
-    navigator.geolocation.getCurrentPosition(
-      (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
-      () => resolve("DENIED"),
-      { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 }
-    );
-  });
-}
-
-async function confirmScannedQrSubmit() {
+function confirmScannedQrSubmit() {
   if (!capturedQrString || !currentRegisteredData) return;
   const btn = document.getElementById('btnConfirmScannedQr');
   btn.disabled = true;
-  btn.innerText = "⏳ ĐANG XÁC THỰC VỊ TRÍ & MÃ QR...";
-
-  const gpsData = await getCurrentGpsPromise();
-  if (gpsData === "DENIED") {
-    btn.disabled = false;
-    btn.innerText = "XÁC NHẬN ĐIỂM DANH NGAY ✓";
-    return alert("📍 Chương trình yêu cầu bật Vị trí (GPS) để xác thực tại địa điểm tổ chức. Vui lòng cấp quyền Vị trí và thử lại!");
-  }
+  btn.innerText = "⏳ ĐANG XÁC NHẬN...";
 
   const payload = {
     action: "studentScanQr",
     event: currentEvent,
     mssv: currentRegisteredData.mssv,
-    qrCode: capturedQrString,
-    gps: gpsData
+    mode: activeScanMode,
+    qrCode: capturedQrString
   };
 
   fetch(GAS_API_URL, {
@@ -136,6 +135,7 @@ async function confirmScannedQrSubmit() {
     }
   })
   .catch(() => {
+    // Tự động kiểm tra chéo trên Sheet nếu mạng chập chờn
     fetch(`${GAS_API_URL}?action=checkMSSV&mssv=${encodeURIComponent(currentRegisteredData.mssv)}&event=${encodeURIComponent(currentEvent)}`, { redirect: "follow" })
       .then(r => r.json())
       .then(verifyRes => {
