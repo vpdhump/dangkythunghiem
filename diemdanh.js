@@ -315,22 +315,29 @@ function renderCtvStudentList() {
     const isFullyDone = Boolean(sv.checkinTime && sv.checkoutTime);
     const hasCheckinOnly = Boolean(sv.checkinTime && !sv.checkoutTime);
 
+    let rowStyle = "background: #ffffff; border-color: #e2e8f0;";
     let actionHtml = "";
+
     if (isFullyDone) {
+      // Hoàn tất đủ 2 lượt -> Huy hiệu xanh lá, khóa thao tác
+      rowStyle = "background: #f0fdf4; border-color: #bbf7d0;";
       actionHtml = `<span class="status-badge badge-attended" style="white-space: nowrap;">✓ Đủ 2 lượt (${sv.note || 'OK'})</span>`;
     } else if (hasCheckinOnly) {
-      actionHtml = `<button type="button" onclick="ctvMarkPresent('${sv.mssv}')" style="padding: 7px 12px; font-size: 11.5px; font-weight: 700; border-radius: 10px; background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; cursor: pointer; white-space: nowrap;">Check-out</button>`;
+      // Lượt 2: Đã Check-in -> Nút Check-out tông xanh lá dịu
+      rowStyle = "background: #f8fafc; border-color: #bae6fd;";
+      actionHtml = `<button type="button" onclick="ctvMarkPresent('${sv.mssv}')" style="padding: 7px 13px; font-size: 11.5px; font-weight: 800; border-radius: 10px; background: #dcfce7; color: #15803d; border: 1.5px solid #86efac; cursor: pointer; white-space: nowrap;">Check-out</button>`;
     } else {
-      actionHtml = `<button type="button" onclick="ctvMarkPresent('${sv.mssv}')" style="padding: 7px 13px; font-size: 11.5px; font-weight: 700; border-radius: 10px; background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; cursor: pointer; white-space: nowrap;">Điểm danh</button>`;
+      // Lượt 1: Chưa điểm danh -> Nút Điểm danh tông xanh dương dịu, nhìn rõ là nút bấm được
+      actionHtml = `<button type="button" onclick="ctvMarkPresent('${sv.mssv}')" style="padding: 7px 13px; font-size: 11.5px; font-weight: 800; border-radius: 10px; background: #e0f2fe; color: #0369a1; border: 1.5px solid #7dd3fc; cursor: pointer; white-space: nowrap;">Điểm danh</button>`;
     }
 
     return `
-      <div class="ctv-sv-row ${(isFullyDone || hasCheckinOnly) ? 'checked' : ''}">
+      <div class="ctv-sv-row" style="${rowStyle}">
         <div style="min-width: 0; flex: 1;">
           <div style="font-size: 13.5px; font-weight: 800; color: #0f172a;">${sv.hoten}</div>
           <div style="font-size: 11.5px; color: #475569; font-weight: 600;"><strong>${sv.mssv}</strong> • ${sv.lop}</div>
           ${sv.sessions ? `<div style="font-size: 11px; color: #0284c7; font-weight: 600;">📅 ${sv.sessions}</div>` : ''}
-          ${sv.checkinTime ? `<div style="font-size: 10.5px; color: #15803d; font-weight: 700;">🕒 In: ${sv.checkinTime}${sv.checkoutTime ? ` | Out: ${sv.checkoutTime}` : ''} ${sv.note ? `(${sv.note})` : ''}</div>` : ''}
+          ${sv.checkinTime ? `<div style="font-size: 10.5px; color: ${isFullyDone ? '#15803d' : '#0369a1'}; font-weight: 700;">🕒 In: ${sv.checkinTime}${sv.checkoutTime ? ` | Out: ${sv.checkoutTime}` : ''} ${sv.note ? `(${sv.note})` : ''}</div>` : ''}
         </div>
         ${actionHtml}
       </div>
