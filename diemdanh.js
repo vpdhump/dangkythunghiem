@@ -8,7 +8,24 @@ let ctvSession = { code: "", name: "", salt: "", requireCheckout: false, attende
 let qrTimerInterval = null;
 let currentQrSlot = -1;
 
+function renderAttendStatusBadge(d) {
+  const el = document.getElementById('resAttend');
+  if (!el) return;
+
+  if (d.checkinTime && d.checkoutTime) {
+    el.innerHTML = `<span class="status-badge badge-attended">✓ ĐÃ ĐIỂM DANH</span>`;
+  } else if (d.checkinTime) {
+    el.innerHTML = `<span class="status-badge" style="background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd;">⏳ Đã Check-in</span>`;
+  } else if (d.diemdanh) {
+    el.innerHTML = `<span class="status-badge badge-attended">✓ ĐÃ ĐIỂM DANH</span>`;
+  } else {
+    el.innerHTML = `<span class="status-badge badge-pending">Chưa điểm danh</span>`;
+  }
+}
+
 function updateStudentQrButtons(d) {
+  renderAttendStatusBadge(d);
+
   const btnIn = document.getElementById('btnStudentCheckin');
   const lblIn = document.getElementById('lblCheckinTime');
   const btnOut = document.getElementById('btnStudentCheckout');
@@ -121,9 +138,6 @@ function confirmScannedQrSubmit() {
       currentRegisteredData.diemdanh = res.diemdanh;
 
       updateStudentQrButtons(currentRegisteredData);
-      if (res.diemdanh) {
-        document.getElementById('resAttend').innerHTML = `<span class="status-badge badge-attended">✓ ĐÃ ĐIỂM DANH</span>`;
-      }
       showAlert(res.message, 'success');
     } else {
       showAlert(res.message || "Xác nhận QR thất bại!", 'danger');
@@ -141,9 +155,6 @@ function confirmScannedQrSubmit() {
         if (verifyRes.success && verifyRes.data && (verifyRes.data.checkinTime || verifyRes.data.diemdanh)) {
           currentRegisteredData = verifyRes.data;
           updateStudentQrButtons(currentRegisteredData);
-          if (currentRegisteredData.diemdanh) {
-            document.getElementById('resAttend').innerHTML = `<span class="status-badge badge-attended">✓ ĐÃ ĐIỂM DANH</span>`;
-          }
           showAlert(`✅ Đã ghi nhận điểm danh lúc ${currentRegisteredData.checkoutTime || currentRegisteredData.checkinTime}!`, 'success');
         } else {
           showAlert("⚠️ Kết nối mạng chập chờn, vui lòng bấm quét lại!", 'warning');
@@ -295,7 +306,7 @@ function renderCtvStudentList() {
   const keyword = document.getElementById('ctvSearchInput').value.trim().toLowerCase();
   const list = ctvSession.attendees || [];
 
-  document.getElementById('ctvStatDone').innerText = list.filter(x => x.diemdanh).length;
+  document.getElementById('ctvStatDone').innerText = list.filter(x => x.diemdanh || (x.checkinTime && x.checkoutTime)).length;
   document.getElementById('ctvStatTotal').innerText = list.length;
 
   const filtered = list.filter(x => x.mssv.toLowerCase().includes(keyword) || x.hoten.toLowerCase().includes(keyword));
@@ -310,7 +321,6 @@ function renderCtvStudentList() {
     } else if (hasCheckinOnly) {
       actionHtml = `<button type="button" onclick="ctvMarkPresent('${sv.mssv}')" style="padding: 7px 12px; font-size: 11.5px; font-weight: 700; border-radius: 10px; background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; cursor: pointer; white-space: nowrap;">Check-out</button>`;
     } else {
-      // Nút Điểm danh làm mờ dịu mắt
       actionHtml = `<button type="button" onclick="ctvMarkPresent('${sv.mssv}')" style="padding: 7px 13px; font-size: 11.5px; font-weight: 700; border-radius: 10px; background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; cursor: pointer; white-space: nowrap;">Điểm danh</button>`;
     }
 
@@ -342,10 +352,10 @@ function ctvMarkPresent(mssv) {
       showAlert(res.message, 'success');
       const found = ctvSession.attendees.find(x => x.mssv === mssv);
       if (found) {
-        found.diemdanh = true;
         found.note = res.note;
         found.checkinTime = res.checkinTime || found.checkinTime;
         found.checkoutTime = res.checkoutTime || found.checkoutTime;
+        found.diemdanh = Boolean(found.checkinTime && found.checkoutTime);
       }
       renderCtvStudentList();
     } else {
