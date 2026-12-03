@@ -31,17 +31,12 @@ function updateStudentQrButtons(d) {
     if (psychBox) psychBox.style.display = "none";
   }
 
-  // Nút Check-out cuối giờ
+  // Nút Check-out cuối giờ (luôn mở để sinh viên quét Check-out cuối giờ)
   if (d.checkoutTime) {
     btnOut.className = "btn-qr-scan done";
     btnOut.disabled = true;
     btnOut.children[0].innerText = "✓ Đã Check-out";
     lblOut.innerText = `Lúc ${d.checkoutTime}`;
-  } else if (d.diemdanh && !window.eventRequireCheckout) {
-    btnOut.className = "btn-qr-scan done";
-    btnOut.disabled = true;
-    btnOut.children[0].innerText = "✓ Hoàn tất điểm danh";
-    lblOut.innerText = "Không yêu cầu Check-out";
   } else {
     btnOut.className = "btn-qr-scan checkout";
     btnOut.disabled = false;
@@ -306,23 +301,28 @@ function renderCtvStudentList() {
   const filtered = list.filter(x => x.mssv.toLowerCase().includes(keyword) || x.hoten.toLowerCase().includes(keyword));
 
   document.getElementById('ctvStudentListContainer').innerHTML = filtered.slice(0, 60).map(sv => {
-    const isLocked = sv.diemdanh || (sv.checkinTime && !ctvSession.requireCheckout);
-    const statusLabel = sv.diemdanh
-      ? `✓ Đã điểm danh${sv.note ? ` (${sv.note})` : ''}`
-      : (sv.checkinTime ? `⏳ Check-in ${sv.checkinTime}` : '');
+    const isFullyDone = Boolean(sv.checkinTime && sv.checkoutTime);
+    const hasCheckinOnly = Boolean(sv.checkinTime && !sv.checkoutTime);
+
+    let actionHtml = "";
+    if (isFullyDone) {
+      actionHtml = `<span class="status-badge badge-attended" style="white-space: nowrap;">✓ Đủ 2 lượt (${sv.note || 'OK'})</span>`;
+    } else if (hasCheckinOnly) {
+      actionHtml = `<button type="button" onclick="ctvMarkPresent('${sv.mssv}')" style="padding: 7px 12px; font-size: 11.5px; font-weight: 700; border-radius: 10px; background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; cursor: pointer; white-space: nowrap;">Check-out</button>`;
+    } else {
+      // Nút Điểm danh làm mờ dịu mắt
+      actionHtml = `<button type="button" onclick="ctvMarkPresent('${sv.mssv}')" style="padding: 7px 13px; font-size: 11.5px; font-weight: 700; border-radius: 10px; background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; cursor: pointer; white-space: nowrap;">Điểm danh</button>`;
+    }
 
     return `
-      <div class="ctv-sv-row ${isLocked ? 'checked' : ''}">
+      <div class="ctv-sv-row ${(isFullyDone || hasCheckinOnly) ? 'checked' : ''}">
         <div style="min-width: 0; flex: 1;">
           <div style="font-size: 13.5px; font-weight: 800; color: #0f172a;">${sv.hoten}</div>
           <div style="font-size: 11.5px; color: #475569; font-weight: 600;"><strong>${sv.mssv}</strong> • ${sv.lop}</div>
           ${sv.sessions ? `<div style="font-size: 11px; color: #0284c7; font-weight: 600;">📅 ${sv.sessions}</div>` : ''}
-          ${sv.checkinTime ? `<div style="font-size: 10.5px; color: #15803d; font-weight: 700;">🕒 In: ${sv.checkinTime}${sv.checkoutTime ? ` | Out: ${sv.checkoutTime}` : ''}</div>` : ''}
+          ${sv.checkinTime ? `<div style="font-size: 10.5px; color: #15803d; font-weight: 700;">🕒 In: ${sv.checkinTime}${sv.checkoutTime ? ` | Out: ${sv.checkoutTime}` : ''} ${sv.note ? `(${sv.note})` : ''}</div>` : ''}
         </div>
-        ${isLocked
-          ? `<span class="status-badge badge-attended" style="white-space: nowrap;">${statusLabel}</span>`
-          : `<button type="button" class="btn-submit-main" onclick="ctvMarkPresent('${sv.mssv}')" style="padding: 8px 12px; font-size: 12px; background: #16a34a;">${sv.checkinTime ? 'Check-out' : 'Điểm danh'}</button>`
-        }
+        ${actionHtml}
       </div>
     `;
   }).join('') || `<div style="text-align: center; color: #64748b; padding: 18px; font-size: 12.5px;">Không tìm thấy sinh viên phù hợp</div>`;
