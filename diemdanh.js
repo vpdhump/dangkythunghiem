@@ -284,7 +284,7 @@ async function renderDynamicQrCode(slot) {
 }
 
 function refreshDynamicQrNow() {
-  currentQrSlot = Math.floor(Date.now() / 10000);
+  currentQrSlot = Math.floor(Date.now() / 8000);
   renderDynamicQrCode(currentQrSlot);
 }
 
@@ -294,8 +294,8 @@ function startDynamicQrLoop() {
 
   qrTimerInterval = setInterval(() => {
     const nowMs = Date.now();
-    const slot = Math.floor(nowMs / 10000);
-    const remain = 10 - Math.floor((nowMs % 10000) / 1000);
+    const slot = Math.floor(nowMs / 8000);
+    const remain = 8 - Math.floor((nowMs % 8000) / 1000);
     document.getElementById('qrCountdownLabel').innerText = `⏳ Tự đổi mã sau: ${remain}s`;
     if (slot !== currentQrSlot) {
       currentQrSlot = slot;
@@ -328,7 +328,7 @@ function runCtvLookup() {
     .then(r => r.json())
     .then(res => {
       btn.disabled = false;
-      btn.innerText = "Dò tìm";
+      btn.innerText = "Tra cứu";
       if (!res.success) {
         box.innerHTML = `<div style="text-align: center; color: #dc2626; padding: 18px; font-size: 12.5px;">${res.message || "Lỗi tra cứu!"}</div>`;
         return;
@@ -338,7 +338,7 @@ function runCtvLookup() {
     })
     .catch(() => {
       btn.disabled = false;
-      btn.innerText = "Dò tìm";
+      btn.innerText = "Tra cứu";
       box.innerHTML = `<div style="text-align: center; color: #dc2626; padding: 18px; font-size: 12.5px;">Lỗi kết nối mạng, vui lòng thử lại!</div>`;
     });
 }
